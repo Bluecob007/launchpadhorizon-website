@@ -1,622 +1,195 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="de">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>LaunchpadHorizon – Datenschutzerklärung</title>
-  <meta name="description" content="Datenschutzerklärung / Privacy Policy für die Android-App LaunchpadHorizon von JMB Studios IT.">
-  <meta name="robots" content="index, follow">
-  <meta name="color-scheme" content="dark">
-  <meta name="theme-color" content="#0a1020">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230a1020'/%3E%3Cpath d='M16 4c4 3 6 8 6 13l-2.5 4h-7L10 17c0-5 2-10 6-13z' fill='%23e6edf7'/%3E%3Ccircle cx='16' cy='13' r='2.2' fill='%2338d6f0'/%3E%3Cpath d='M13 22h6l-3 6z' fill='%23ff9f43'/%3E%3C/svg%3E">
+  <meta name="theme-color" content="#050a17">
+  <meta name="description" content="LaunchpadHorizon ist ein physikbasiertes 2D-Raumfahrtspiel. Baue Raketen, plane Missionen und erkunde das Sonnensystem.">
+  <title>LaunchpadHorizon – Baue, starte, entdecke das All</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='13' fill='%23060c20'/%3E%3Cpath d='M0 47Q32 27 64 47V64H0Z' fill='%23132e5d'/%3E%3Cpath d='M0 47Q32 27 64 47' fill='none' stroke='%2356a8ff' stroke-width='2'/%3E%3Cpath d='M31 12 23 43l9-4 9 4-8-31Z' fill='%23f0f5ff'/%3E%3Cpath d='m29 43-3 15 7-14Z' fill='%23ff9a45'/%3E%3C/svg%3E">
   <style>
-    :root {
-      --bg: #0a1020;
-      --bg-grad: #0e1830;
-      --panel: #111b31;
-      --panel-border: #1f2c48;
-      --text: #e6edf7;
-      --muted: #a3b2c9;
-      --cyan: #38d6f0;
-      --orange: #ff9f43;
-      --radius: 14px;
-      --maxw: 820px;
-      --font: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
-      --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
-    }
-
-    *, *::before, *::after { box-sizing: border-box; }
-
-    html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
-    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
-
-    body {
-      margin: 0;
-      font-family: var(--font);
-      font-size: 1.0625rem;
-      line-height: 1.7;
-      color: var(--text);
-      background:
-        radial-gradient(1200px 500px at 85% -10%, rgba(56, 214, 240, 0.08), transparent 60%),
-        radial-gradient(900px 400px at -10% 10%, rgba(255, 159, 67, 0.05), transparent 60%),
-        linear-gradient(180deg, var(--bg-grad), var(--bg) 420px);
-      background-color: var(--bg);
-      min-height: 100vh;
-    }
-
-    a { color: var(--cyan); text-underline-offset: 3px; }
-    a:hover { color: #7fe6f7; }
-    a:focus-visible, button:focus-visible {
-      outline: 2px solid var(--orange);
-      outline-offset: 3px;
-      border-radius: 6px;
-    }
-
-    .skip-link {
-      position: absolute; left: -9999px; top: 0;
-      background: var(--orange); color: #111; padding: .5rem 1rem; z-index: 10;
-    }
-    .skip-link:focus { left: 1rem; top: 1rem; }
-
-    .wrap {
-      width: 100%;
-      max-width: var(--maxw);
-      margin: 0 auto;
-      padding: 0 1.25rem;
-    }
-
-    /* ---------- Header ---------- */
-    header.site {
-      border-bottom: 1px solid var(--panel-border);
-      background: rgba(10, 16, 32, 0.7);
-      backdrop-filter: blur(6px);
-      -webkit-backdrop-filter: blur(6px);
-    }
-    .header-inner {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1rem;
-      padding-top: 1.1rem;
-      padding-bottom: 1.1rem;
-      flex-wrap: wrap;
-    }
-    .brand { display: flex; align-items: center; gap: .85rem; min-width: 0; }
-    .brand svg { flex: 0 0 auto; }
-    .brand-text { min-width: 0; }
-    .brand-name {
-      margin: 0;
-      font-size: 1.35rem;
-      font-weight: 700;
-      letter-spacing: .01em;
-      line-height: 1.2;
-    }
-    .brand-name span { color: var(--cyan); }
-    .brand-sub {
-      margin: .1rem 0 0;
-      font-size: .9rem;
-      color: var(--muted);
-      line-height: 1.3;
-    }
-
-    .lang-switch {
-      display: inline-flex;
-      border: 1px solid var(--panel-border);
-      border-radius: 999px;
-      background: var(--panel);
-      padding: 3px;
-    }
-    .lang-switch button {
-      appearance: none;
-      border: 0;
-      background: transparent;
-      color: var(--muted);
-      font: 600 .85rem/1 var(--font);
-      letter-spacing: .06em;
-      padding: .5rem .9rem;
-      border-radius: 999px;
-      cursor: pointer;
-      min-width: 3rem;
-    }
-    .lang-switch button[aria-pressed="true"] {
-      background: var(--cyan);
-      color: #06222a;
-    }
-    .lang-switch button:not([aria-pressed="true"]):hover { color: var(--text); }
-
-    /* ---------- Main ---------- */
-    main { padding: 2.25rem 0 3rem; }
-
-    .intro h2 {
-      font-size: clamp(1.6rem, 4.5vw, 2.1rem);
-      line-height: 1.25;
-      margin: 0 0 .5rem;
-    }
-    .meta {
-      display: flex; flex-wrap: wrap; gap: .5rem .75rem;
-      margin: 0 0 1.5rem;
-      padding: 0;
-      list-style: none;
-      font-size: .875rem;
-      color: var(--muted);
-    }
-    .meta li {
-      border: 1px solid var(--panel-border);
-      border-radius: 999px;
-      padding: .2rem .75rem;
-      background: rgba(17, 27, 49, 0.6);
-    }
-    .meta strong { color: var(--text); font-weight: 600; }
-
-    .summary {
-      border: 1px solid rgba(56, 214, 240, 0.35);
-      border-left: 4px solid var(--cyan);
-      background: rgba(56, 214, 240, 0.06);
-      border-radius: var(--radius);
-      padding: 1rem 1.25rem;
-      margin: 0 0 2rem;
-    }
-    .summary p { margin: 0; }
-
-    nav.toc {
-      background: var(--panel);
-      border: 1px solid var(--panel-border);
-      border-radius: var(--radius);
-      padding: 1rem 1.25rem;
-      margin: 0 0 2.25rem;
-    }
-    nav.toc h3 {
-      margin: 0 0 .5rem;
-      font-size: .8rem;
-      text-transform: uppercase;
-      letter-spacing: .12em;
-      color: var(--muted);
-    }
-    nav.toc ol { margin: 0; padding-left: 1.35rem; }
-    nav.toc li { margin: .15rem 0; }
-    nav.toc a { text-decoration: none; color: var(--text); }
-    nav.toc a:hover { color: var(--cyan); text-decoration: underline; }
-
-    section.policy {
-      padding: 1.5rem 0;
-      border-top: 1px solid var(--panel-border);
-      scroll-margin-top: 1rem;
-    }
-    section.policy h3 {
-      display: flex;
-      align-items: baseline;
-      gap: .65rem;
-      margin: 0 0 .75rem;
-      font-size: 1.3rem;
-      line-height: 1.35;
-    }
-    section.policy h3 .num {
-      font-family: var(--mono);
-      font-size: .9rem;
-      color: var(--orange);
-      font-weight: 600;
-      flex: 0 0 auto;
-    }
-    section.policy h4 {
-      margin: 1.25rem 0 .4rem;
-      font-size: 1.05rem;
-      color: var(--text);
-    }
-    section.policy p { margin: 0 0 .9rem; }
-    section.policy ul { margin: 0 0 1rem; padding-left: 1.3rem; }
-    section.policy li { margin: .3rem 0; }
-    section.policy li::marker { color: var(--cyan); }
-
-    .muted { color: var(--muted); }
-
-    address {
-      font-style: normal;
-      background: var(--panel);
-      border: 1px solid var(--panel-border);
-      border-radius: var(--radius);
-      padding: 1rem 1.25rem;
-      margin: 0 0 1rem;
-      line-height: 1.75;
-    }
-
-    /* Platzhalter – nach dem Ausfüllen kann die Klasse "ph" entfernt werden */
-    .ph {
-      color: var(--orange);
-      border-bottom: 1px dashed rgba(255, 159, 67, 0.6);
-    }
-
-    .note {
-      font-size: .95rem;
-      color: var(--muted);
-      border-left: 3px solid var(--orange);
-      padding: .25rem 0 .25rem 1rem;
-      margin: 0 0 1rem;
-    }
-
-    /* Sprachversionen */
-    [data-lang][hidden] { display: none !important; }
-
-    /* ---------- Footer ---------- */
-    footer.site {
-      border-top: 1px solid var(--panel-border);
-      color: var(--muted);
-      font-size: .875rem;
-    }
-    .footer-inner {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      gap: .5rem 1.5rem;
-      padding-top: 1.25rem;
-      padding-bottom: 1.5rem;
-    }
-    .footer-inner p { margin: 0; }
-
-    @media (max-width: 520px) {
-      body { font-size: 1rem; }
-      .header-inner { padding-top: .9rem; padding-bottom: .9rem; }
-      .brand-name { font-size: 1.2rem; }
-      main { padding-top: 1.5rem; }
-      section.policy h3 { font-size: 1.15rem; }
-    }
-
-    @media print {
-      body { background: #fff; color: #000; }
-      header.site, footer.site { background: none; }
-      .lang-switch, .skip-link, nav.toc { display: none; }
-      a { color: #000; }
-      .summary, address, nav.toc { background: none; }
-    }
+    :root{color-scheme:dark;--bg:#050a17;--panel:#0b1528;--line:#1a2942;--text:#f0f5ff;--muted:#a9b8d0;--blue:#56a8ff;--cyan:#7ddcff;--orange:#ff9a45;--font:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:var(--bg);color:var(--text);font:16px/1.65 var(--font);-webkit-font-smoothing:antialiased}
+    a{color:inherit;text-underline-offset:4px}
+    a:focus-visible,button:focus-visible{outline:2px solid var(--orange);outline-offset:3px;border-radius:5px}
+    .skip{position:absolute;left:-9999px;top:8px;z-index:5;padding:8px 12px;background:var(--orange);color:#111}
+    .skip:focus{left:12px}
+    .wrap{width:min(1120px,calc(100% - 48px));margin:auto}
+    .top{border-bottom:1px solid var(--line);background:rgba(5,10,23,.9)}
+    .top-inner{min-height:74px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+    .brand{display:flex;align-items:center;gap:11px;text-decoration:none;font-size:15px;font-weight:650;letter-spacing:.01em}
+    .brand img{width:37px;height:37px;flex:none;border-radius:9px}
+    .brand em{font-style:normal;color:var(--blue)}
+    .nav{display:flex;align-items:center;gap:25px;color:var(--muted);font-size:13px}
+    .nav a{text-decoration:none}.nav a:hover{color:var(--cyan)}
+    .lang{display:flex;padding:3px;border:1px solid var(--line);border-radius:999px}
+    .lang button{border:0;border-radius:999px;background:transparent;padding:7px 10px;color:var(--muted);font:600 11px var(--font);cursor:pointer}
+    .lang button[aria-pressed=true]{background:var(--blue);color:#061326}
+    .hero{position:relative;isolation:isolate;overflow:hidden;min-height:470px;display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:24px;padding:62px 0 54px}
+    .hero:before{content:"";position:absolute;z-index:-1;inset:0;background:radial-gradient(ellipse at 82% 29%,rgba(57,133,223,.15),transparent 40%),linear-gradient(180deg,#071022,#071022 60%,#0a1a34)}
+    .copy{max-width:570px}
+    .eyebrow{display:flex;align-items:center;gap:9px;color:var(--cyan);font-size:11px;font-weight:650;letter-spacing:.15em;text-transform:uppercase}
+    .eyebrow:before{content:"";width:20px;height:1px;background:currentColor}
+    h1{margin:17px 0 17px;font-size:clamp(39px,6vw,67px);line-height:1.02;letter-spacing:-.05em;font-weight:650}
+    h1 span{color:var(--blue)}
+    .lead{max-width:510px;margin:0;color:#bdcbe0;font-size:17px;line-height:1.75}
+    .actions{display:flex;flex-wrap:wrap;gap:11px;margin-top:27px}
+    .button{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:45px;padding:0 16px;border:1px solid var(--line);border-radius:8px;text-decoration:none;font-size:13px;font-weight:650;transition:transform .16s ease,border-color .16s ease}
+    .button:hover{transform:translateY(-1px)}
+    .button svg{width:19px;height:19px;flex:none}
+    .button.primary{background:#edf5ff;border-color:#edf5ff;color:#0a1730}
+    .button.secondary{background:rgba(255,255,255,.025);color:var(--text)}
+    .facts{display:flex;flex-wrap:wrap;gap:8px;margin-top:25px}
+    .facts span{border:1px solid var(--line);border-radius:999px;padding:5px 10px;background:rgba(7,15,31,.54);color:#bdcbe0;font-size:11px}
+    .scene{display:grid;place-items:center;min-height:350px}
+    .scene svg{width:min(100%,480px);height:auto;overflow:visible}
+    .feature-band{border-block:1px solid var(--line);background:#080f1f}
+    .features{padding:42px 0 48px}
+    .section-head{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:21px}
+    h2{margin:0;font-size:clamp(23px,3vw,30px);line-height:1.2;letter-spacing:-.03em;font-weight:600}
+    .section-head p{max-width:400px;margin:0;color:var(--muted);font-size:13px}
+    .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+    .card{min-height:172px;padding:21px;border:1px solid var(--line);border-radius:13px;background:linear-gradient(145deg,rgba(17,30,53,.86),rgba(10,18,34,.86))}
+    .card-icon{width:26px;height:26px;margin-bottom:15px;color:var(--cyan)}
+    .card h3{margin:0 0 6px;font-size:16px;font-weight:600}
+    .card p{margin:0;color:var(--muted);font-size:13px;line-height:1.65}
+    .explore{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:31px 0 36px}
+    .explore p{max-width:670px;margin:8px 0 0;color:var(--muted);font-size:13px}
+    .explore .button{white-space:nowrap}
+    footer{border-top:1px solid var(--line);background:#040812}
+    .footer-inner{min-height:70px;display:flex;align-items:center;justify-content:space-between;gap:20px;color:var(--muted);font-size:12px}
+    .footer-inner strong{color:var(--text);font-weight:550}
+    .footer-links{display:flex;gap:20px}
+    .footer-links a{text-decoration:none;color:#c6d3e7}
+    .footer-links a:hover{color:var(--cyan)}
+    [hidden]{display:none!important}
+    @media(max-width:760px){.hero{grid-template-columns:1fr;padding:48px 0 25px;gap:2px}.copy{position:relative;z-index:1}.scene{min-height:245px;margin-top:-3px}.scene svg{width:min(92%,390px)}.section-head{display:block}.section-head p{margin-top:9px}.cards{grid-template-columns:1fr}.card{min-height:0;display:grid;grid-template-columns:36px 1fr;column-gap:12px;padding:16px}.card-icon{grid-row:span 2;margin:1px 0 0}.card h3{align-self:end}.card p{align-self:start}.explore{align-items:flex-start;flex-direction:column}.footer-inner{align-items:flex-start;flex-direction:column;justify-content:center;padding:17px 0}.wrap{width:min(100% - 36px,1120px)}}
+    @media(max-width:470px){.top-inner{min-height:65px}.nav{gap:12px}.nav .hide-small{display:none}.brand{font-size:14px}.hero{padding-top:38px}h1{font-size:43px}.lead{font-size:15px}.scene{min-height:210px}.footer-links{gap:16px}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.button{transition:none}.button:hover{transform:none}}
   </style>
-  <noscript>
-    <style>
-      /* Ohne JavaScript werden beide Sprachversionen angezeigt */
-      [data-lang][hidden] { display: block !important; }
-      .lang-switch { display: none; }
-    </style>
-  </noscript>
 </head>
 <body>
-  <a class="skip-link" href="#content">Zum Inhalt springen / Skip to content</a>
-
-  <header class="site">
-    <div class="wrap header-inner">
-      <div class="brand">
-        <svg width="40" height="40" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
-          <rect width="32" height="32" rx="8" fill="#111b31" stroke="#1f2c48"/>
-          <path d="M16 4c4 3 6 8 6 13l-2.5 4h-7L10 17c0-5 2-10 6-13z" fill="#e6edf7"/>
-          <circle cx="16" cy="13" r="2.2" fill="#38d6f0"/>
-          <path d="M10 17l-3 4 3.5-.5zM22 17l3 4-3.5-.5z" fill="#a3b2c9"/>
-          <path d="M13 22h6l-3 6z" fill="#ff9f43"/>
-        </svg>
-        <div class="brand-text">
-          <h1 class="brand-name">Launchpad<span>Horizon</span></h1>
-          <p class="brand-sub">Datenschutzerklärung / Privacy Policy</p>
+  <a class="skip" href="#main"><span data-lang="de">Zum Inhalt springen</span><span data-lang="en" hidden>Skip to content</span></a>
+  <header class="top">
+    <div class="wrap top-inner">
+      <a class="brand" href="#main" aria-label="LaunchpadHorizon">
+        <img src="assets/launchpadhorizon-icon.png" alt="">
+        <span>Launchpad<em>Horizon</em></span>
+      </a>
+      <nav class="nav" aria-label="Hauptnavigation">
+        <a class="hide-small" href="#spiel" data-lang="de">Das Spiel</a><a class="hide-small" href="#game" data-lang="en" hidden>The game</a>
+        <a href="#funktionen" data-lang="de">Möglichkeiten</a><a href="#features" data-lang="en" hidden>Features</a>
+        <div class="lang" role="group" aria-label="Sprache wählen / Choose language">
+          <button type="button" data-set-lang="de" aria-pressed="true" lang="de">DE</button>
+          <button type="button" data-set-lang="en" aria-pressed="false" lang="en">EN</button>
         </div>
-      </div>
-
-      <div class="lang-switch" role="group" aria-label="Sprache wählen / Choose language">
-        <button type="button" data-set-lang="de" aria-pressed="true" lang="de">DE</button>
-        <button type="button" data-set-lang="en" aria-pressed="false" lang="en">EN</button>
-      </div>
+      </nav>
     </div>
   </header>
-
-  <main id="content">
-    <div class="wrap">
-
-      <!-- =====================================================
-           DEUTSCHE VERSION
-           ===================================================== -->
-      <article data-lang="de" lang="de">
-        <div class="intro">
-          <h2>Datenschutzerklärung für die App „LaunchpadHorizon“</h2>
-          <ul class="meta">
-            <li>Entwickler: <strong>JMB Studios IT</strong></li>
-            <li>Plattform: <strong>Android</strong></li>
-            <li>Stand: <strong>Dezember 2026</strong></li>
-          </ul>
+  <main id="main">
+    <article data-lang="de" lang="de">
+      <section class="wrap hero" id="spiel">
+        <div class="copy">
+          <div class="eyebrow">Ein Raumfahrtspiel von JMB Studios IT</div>
+          <h1>Baue. Starte.<br><span>Entdecke das All.</span></h1>
+          <p class="lead">Konstruiere deine eigene Rakete, bring sie in den Orbit und erkunde ein ganzes Sonnensystem. Du planst die Mission – und steuerst, was als Nächstes passiert.</p>
+          <div class="actions">
+            <a class="button primary" href="https://play.google.com/store/apps/details?id=com.jmbstudiosit.launchpadhorizon" target="_blank" rel="noopener noreferrer" aria-label="LaunchpadHorizon im Google Play Store öffnen">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.3 2.8c-.2.3-.3.7-.3 1.2v16c0 .5.1.9.3 1.2l9-9.2-9-9.2Z" fill="#4285F4"/><path d="m15.4 15-3.1-3 3.1-3 5.2 3c.8.5.8 1.3 0 1.8l-5.2 3Z" fill="#34A853"/><path d="m3.3 2.8 12.1 6.2-3.1 3-9-9.2Z" fill="#EA4335"/><path d="m3.3 21.2 12.1-6.2-3.1-3-9 9.2Z" fill="#FBBC04"/></svg>
+              Google Play Store
+            </a>
+            <a class="button secondary" href="#funktionen"><span data-lang="de">Das Spiel entdecken</span><span data-lang="en" hidden>Explore the game</span><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h11m-4-4 4 4-4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          </div>
+          <div class="facts" aria-label="Projektmerkmale"><span>2D-Raumfahrt</span><span>Physikbasiert</span><span>Flutter + Flame</span></div>
         </div>
-
-        <div class="summary">
-          <p><strong>Kurz gesagt:</strong> LaunchpadHorizon ist eine reine Offline-App. Die App erhebt keine personenbezogenen Daten, übermittelt nichts an uns oder an Dritte und enthält weder Tracking noch Analyse-Tools noch Werbung. Ihre Spielstände bleiben auf Ihrem Gerät.</p>
+        <div class="scene" role="img" aria-label="Eine Rakete steigt über dem Planetenhorizont in den Sternenhimmel">
+          <svg viewBox="0 0 440 300" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <defs><radialGradient id="glow" cx="50%" cy="50%" r="50%"><stop stop-color="#65b9ff" stop-opacity=".2"/><stop offset="1" stop-color="#65b9ff" stop-opacity="0"/></radialGradient><linearGradient id="earth" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#1c4786"/><stop offset="1" stop-color="#08152d"/></linearGradient><linearGradient id="flame" x1=".5" y1="0" x2=".5" y2="1"><stop stop-color="#fff5c5"/><stop offset=".35" stop-color="#ffb248"/><stop offset="1" stop-color="#f06827" stop-opacity="0"/></linearGradient></defs>
+            <ellipse cx="229" cy="170" rx="198" ry="160" fill="url(#glow)"/>
+            <g fill="#dceaff" opacity=".8"><circle cx="44" cy="45" r="1.3"/><circle cx="103" cy="31" r="1.7"/><circle cx="360" cy="47" r="1.3"/><circle cx="398" cy="105" r="1.8"/><circle cx="326" cy="25" r="1"/><circle cx="69" cy="113" r="1.1"/><circle cx="287" cy="79" r="1.2"/><circle cx="376" cy="163" r="1"/><circle cx="146" cy="54" r=".9"/><circle cx="22" cy="153" r="1"/></g>
+            <circle cx="360" cy="53" r="15" fill="#ffd88b" opacity=".1"/><circle cx="360" cy="53" r="5" fill="#fff0c8"/>
+            <path d="M12 232Q214 112 428 232V320H12Z" fill="url(#earth)"/><path d="M12 232Q214 112 428 232" fill="none" stroke="#58adff" stroke-width="2.5"/><path d="M12 235Q214 115 428 235" fill="none" stroke="#9bdbff" stroke-opacity=".27" stroke-width="9"/>
+            <path d="M206 188 217 217 228 188Z" fill="url(#flame)"/>
+            <path d="M220 46Q203 64 200 104L204 170 220 181 236 170 240 104Q237 64 220 46Z" fill="#f0f5ff"/><path d="M220 46Q237 64 240 104L236 170 220 181Z" fill="#b9c9df"/><path d="M204 131 186 164 203 159M236 131 254 164 237 159" fill="#347fd4"/><path d="M203 98H237" stroke="#398fe9" stroke-width="6"/><circle cx="220" cy="119" r="8" fill="#0c1a34" stroke="#438ff0" stroke-width="4"/>
+          </svg>
         </div>
-
-        <nav class="toc" aria-label="Inhaltsverzeichnis">
-          <h3>Inhalt</h3>
-          <ol>
-            <li><a href="#de-verantwortlicher">Verantwortlicher</a></li>
-            <li><a href="#de-keine-daten">Keine Datenerhebung durch die App</a></li>
-            <li><a href="#de-lokal">Lokale Speicherung auf Ihrem Gerät</a></li>
-            <li><a href="#de-google">Google Play Store und Android-Systemdienste</a></li>
-            <li><a href="#de-hosting">Hosting dieser Webseite</a></li>
-            <li><a href="#de-kinder">Kinder</a></li>
-            <li><a href="#de-rechte">Ihre Rechte als betroffene Person</a></li>
-            <li><a href="#de-aenderungen">Änderungen dieser Datenschutzerklärung</a></li>
-          </ol>
-        </nav>
-
-        <section class="policy" id="de-verantwortlicher">
-          <h3><span class="num">01</span>Verantwortlicher</h3>
-          <p>Verantwortlich für die Datenverarbeitung im Sinne der Datenschutz-Grundverordnung (DSGVO) ist:</p>
-          <address>
-            <span class="ph">Johannes Schäfer - JMB Studios IT</span><br>
-            E-Mail: <a href="mailto:jmb.studios25@gmail.com"><span class="ph">jmb.studios25@gmail.com</span></a>
-          </address>
-        </section>
-
-        <section class="policy" id="de-keine-daten">
-          <h3><span class="num">02</span>Keine Datenerhebung durch die App</h3>
-          <p>LaunchpadHorizon ist als reine Offline-App konzipiert. Für das Spielen ist keine Internetverbindung, keine Registrierung und kein Benutzerkonto erforderlich.</p>
-          <ul>
-            <li>Die App <strong>erhebt, speichert oder übermittelt keinerlei personenbezogene Daten</strong> an uns als Entwickler oder an Dritte.</li>
-            <li>Es findet <strong>kein Tracking</strong> statt, und es werden keine geräteübergreifenden Kennungen (z.&nbsp;B. Werbe-ID) ausgelesen.</li>
-            <li>Es sind <strong>keine Analyse- oder Statistikdienste</strong> (Analytics) eingebunden.</li>
-            <li>Die App enthält <strong>keine Werbung</strong> und keine Werbenetzwerke.</li>
-          </ul>
-          <p>Da wir über die App keine Daten von Ihnen erhalten, können wir Sie als Nutzerin oder Nutzer der App auch nicht identifizieren.</p>
-        </section>
-
-        <section class="policy" id="de-lokal">
-          <h3><span class="num">03</span>Lokale Speicherung auf Ihrem Gerät</h3>
-          <p>Damit Sie Ihren Fortschritt nicht verlieren, speichert die App folgende Inhalte <strong>ausschließlich lokal im internen Speicher Ihres Endgeräts</strong>:</p>
-          <ul>
-            <li>Spielstände und Spielfortschritt,</li>
-            <li>selbst gebaute Raketen und Konstruktionen,</li>
-            <li>programmierte Flugabläufe,</li>
-            <li>Einstellungen der App (z.&nbsp;B. Sprache, Ton, Grafik).</li>
-          </ul>
-          <p>Diese Daten verlassen Ihr Gerät nicht über die App und sind für uns nicht einsehbar. Sie werden <strong>vollständig entfernt</strong>, wenn Sie die App deinstallieren oder in den Android-Einstellungen die App-Daten bzw. den Speicher der App löschen.</p>
-        </section>
-
-        <section class="policy" id="de-google">
-          <h3><span class="num">04</span>Google Play Store und Android-Systemdienste</h3>
-          <p>Die App wird über den Google Play Store bereitgestellt. Beim Herunterladen, Installieren und Aktualisieren verarbeitet Google (Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irland) Daten wie Ihr Google-Konto und Geräteinformationen in eigener Verantwortung. Hierauf haben wir keinen Einfluss. Näheres finden Sie in der <a href="https://policies.google.com/privacy?hl=de" rel="noopener noreferrer" target="_blank">Datenschutzerklärung von Google</a>.</p>
-          <p>Unabhängig von unserer App bietet Android Systemfunktionen an, die Sie selbst in Ihren Geräteeinstellungen steuern, zum Beispiel:</p>
-          <ul>
-            <li><strong>Geräte-Backup:</strong> Wenn Sie die Sicherung über Ihr Google-Konto aktiviert haben, kann Android App-Daten in Ihre persönliche Google-Sicherung aufnehmen. Diese Sicherung erfolgt durch Google auf Ihre Veranlassung; wir haben darauf keinen Zugriff.</li>
-            <li><strong>Absturzberichte:</strong> Wenn Sie in Android der Übermittlung von Diagnose- bzw. Nutzungsdaten an Google zugestimmt haben, kann Google bei einem Absturz technische Informationen erfassen. Uns als Entwickler stellt Google darüber gegebenenfalls nur zusammengefasste technische Auswertungen (z.&nbsp;B. Gerätemodell, Android-Version, Fehlerstelle) bereit, die keinen Rückschluss auf Ihre Person zulassen.</li>
-          </ul>
-        </section>
-
-        <section class="policy" id="de-hosting">
-          <h3><span class="num">05</span>Hosting dieser Webseite</h3>
-          <p>Diese Datenschutzerklärung wird über <strong>GitHub Pages</strong> bereitgestellt. Anbieter ist die GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, USA.</p>
-          <p>Beim Aufruf dieser Seite werden technisch bedingt automatisch Informationen in sogenannten Server-Logfiles durch den Hosting-Anbieter verarbeitet. Dazu können insbesondere gehören:</p>
-          <ul>
-            <li>IP-Adresse des anfragenden Geräts,</li>
-            <li>Datum und Uhrzeit des Abrufs,</li>
-            <li>aufgerufene Seite bzw. Datei,</li>
-            <li>Browsertyp und -version, Betriebssystem,</li>
-            <li>Referrer-URL (die zuvor besuchte Seite).</li>
-          </ul>
-          <p>Nach Angaben von GitHub werden die IP-Adressen der Besucher von GitHub-Pages-Seiten zu Sicherheitszwecken protokolliert und gespeichert. Die Verarbeitung ist erforderlich, um die Webseite auszuliefern sowie ihre Sicherheit und Stabilität zu gewährleisten. Rechtsgrundlage ist <strong>Art.&nbsp;6 Abs.&nbsp;1 lit.&nbsp;f DSGVO</strong>; unser berechtigtes Interesse liegt in der sicheren und zuverlässigen Bereitstellung dieser Informationsseite.</p>
-          <p>Dabei können Daten in die USA übermittelt werden. GitHub ist nach dem <strong>EU-US Data Privacy Framework</strong> zertifiziert; die Übermittlung stützt sich auf den Angemessenheitsbeschluss der Europäischen Kommission (Art.&nbsp;45 DSGVO). Weitere Informationen finden Sie im <a href="https://docs.github.com/de/site-policy/privacy-policies/github-general-privacy-statement" rel="noopener noreferrer" target="_blank">GitHub Privacy Statement</a>.</p>
-          <p><strong>Cookies, Tracking, externe Inhalte:</strong> Diese Webseite setzt selbst keine Cookies, verwendet keine Analyse- oder Tracking-Dienste und lädt keine externen Schriftarten oder Skripte nach. Der Sprachumschalter (DE/EN) funktioniert vollständig im Browser und speichert nichts auf Ihrem Gerät.</p>
-        </section>
-
-        <section class="policy" id="de-kinder">
-          <h3><span class="num">06</span>Kinder</h3>
-          <p>Da die App keine personenbezogenen Daten erhebt, werden auch von Kindern und Jugendlichen keine personenbezogenen Daten über die App verarbeitet.</p>
-        </section>
-
-        <section class="policy" id="de-rechte">
-          <h3><span class="num">07</span>Ihre Rechte als betroffene Person</h3>
-          <p>Soweit wir personenbezogene Daten von Ihnen verarbeiten (etwa wenn Sie uns per E-Mail kontaktieren), stehen Ihnen nach der DSGVO folgende Rechte zu:</p>
-          <ul>
-            <li><strong>Auskunft</strong> über die zu Ihrer Person gespeicherten Daten (Art.&nbsp;15 DSGVO),</li>
-            <li><strong>Berichtigung</strong> unrichtiger Daten (Art.&nbsp;16 DSGVO),</li>
-            <li><strong>Löschung</strong> Ihrer Daten (Art.&nbsp;17 DSGVO),</li>
-            <li><strong>Einschränkung der Verarbeitung</strong> (Art.&nbsp;18 DSGVO),</li>
-            <li><strong>Datenübertragbarkeit</strong> (Art.&nbsp;20 DSGVO),</li>
-            <li><strong>Widerspruch</strong> gegen Verarbeitungen auf Grundlage von Art.&nbsp;6 Abs.&nbsp;1 lit.&nbsp;f DSGVO aus Gründen, die sich aus Ihrer besonderen Situation ergeben (Art.&nbsp;21 DSGVO),</li>
-            <li><strong>Beschwerde bei einer Datenschutz-Aufsichtsbehörde</strong> (Art.&nbsp;77 DSGVO), insbesondere in dem Mitgliedstaat Ihres Aufenthaltsorts, Ihres Arbeitsplatzes oder des Orts des mutmaßlichen Verstoßes. Für uns zuständig ist: <span class="ph">LDI NRW</span>.</li>
-          </ul>
-          <p><strong>Kontakt per E-Mail:</strong> Wenn Sie uns schreiben, verarbeiten wir Ihre E-Mail-Adresse und den Inhalt Ihrer Nachricht ausschließlich zur Bearbeitung Ihres Anliegens (Art.&nbsp;6 Abs.&nbsp;1 lit.&nbsp;b bzw. lit.&nbsp;f DSGVO) und löschen sie, sobald sie dafür nicht mehr benötigt werden und keine gesetzlichen Aufbewahrungspflichten entgegenstehen.</p>
-          <p>Für alle Fragen zum Datenschutz und zur Ausübung Ihrer Rechte erreichen Sie uns unter: <a href="mailto:jmb.studios25@gmail.com"><span class="ph">jmb.studios25@gmail.com</span></a></p>
-          <p class="note">Hinweis: Da die App keine Daten an uns übermittelt, liegen uns zu Ihrer Nutzung der App in der Regel keine personenbezogenen Daten vor. Daten auf Ihrem Gerät können Sie jederzeit selbst löschen (siehe Abschnitt&nbsp;3).</p>
-        </section>
-
-        <section class="policy" id="de-aenderungen">
-          <h3><span class="num">08</span>Änderungen dieser Datenschutzerklärung</h3>
-          <p>Wir passen diese Datenschutzerklärung an, wenn sich die App, ihre Funktionen oder die rechtlichen Anforderungen ändern. Es gilt die jeweils auf dieser Seite veröffentlichte Fassung.</p>
-          <p class="muted">Stand: Dezember 2026</p>
-        </section>
-      </article>
-
-      <!-- =====================================================
-           ENGLISH VERSION
-           ===================================================== -->
-      <article data-lang="en" lang="en" hidden>
-        <div class="intro">
-          <h2>Privacy Policy for the App “LaunchpadHorizon”</h2>
-          <ul class="meta">
-            <li>Developer: <strong>JMB Studios IT</strong></li>
-            <li>Platform: <strong>Android</strong></li>
-            <li>Last updated: <strong>December 2026</strong></li>
-          </ul>
+      </section>
+      <section class="feature-band" id="funktionen">
+        <div class="wrap features">
+          <div class="section-head"><h2>Deine Mission beginnt am Boden</h2><p>Vom ersten Bauteil bis zum Flug durchs Sonnensystem: Du hast die Kontrolle über jeden Schritt.</p></div>
+          <div class="cards">
+            <article class="card"><svg class="card-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3v18M6 7h12M7 7v5l5 3 5-3V7M9 21l3-6 3 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><h3>Raketen konstruieren</h3><p>Setze Tanks, Triebwerke und weitere Teile zu deinem eigenen Fluggerät zusammen.</p></article>
+            <article class="card"><svg class="card-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="1.5"/><ellipse cx="12" cy="12" rx="11" ry="4.3" transform="rotate(-28 12 12)" stroke="currentColor" stroke-width="1.5"/><circle cx="17.5" cy="7.2" r="1.6" fill="currentColor"/></svg><h3>Flüge planen</h3><p>Nutze Bahnvorschau und Manöverknoten, um Ziele im Sonnensystem anzusteuern.</p></article>
+            <article class="card"><svg class="card-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M8 5 4 8l4 3M16 5l4 3-4 3M14 4l-4 16" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><h3>Steuerung programmieren</h3><p>Automatisiere Missionen mit visuellen Blöcken oder schreibe Python-Befehle.</p></article>
+          </div>
+          <div class="explore"><div><h2>Vom ersten Flug bis zu fernen Welten</h2><p>LaunchpadHorizon verbindet einen modularen Raketenbau mit spielbarer Flugphysik, Umlaufbahnen, Stufentrennung, Kopplung und Landung. Im Sandbox-Modus kannst du frei ausprobieren; das Tutorial „Erster Flug“ begleitet dich beim Einstieg.</p></div><a class="button secondary" href="https://play.google.com/store/apps/details?id=com.jmbstudiosit.launchpadhorizon" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.3 2.8c-.2.3-.3.7-.3 1.2v16c0 .5.1.9.3 1.2l9-9.2-9-9.2Z" fill="#4285F4"/><path d="m15.4 15-3.1-3 3.1-3 5.2 3c.8.5.8 1.3 0 1.8l-5.2 3Z" fill="#34A853"/><path d="m3.3 2.8 12.1 6.2-3.1 3-9-9.2Z" fill="#EA4335"/><path d="m3.3 21.2 12.1-6.2-3.1-3-9 9.2Z" fill="#FBBC04"/></svg><span data-lang="de">Bei Google Play ansehen</span><span data-lang="en" hidden>View on Google Play</span></a></div>
         </div>
-
-        <div class="summary">
-          <p><strong>In short:</strong> LaunchpadHorizon is a fully offline app. It does not collect any personal data, does not send anything to us or to third parties, and contains no tracking, no analytics and no advertising. Your save games stay on your device.</p>
+      </section>
+    </article>
+    <article data-lang="en" lang="en" hidden>
+      <section class="wrap hero" id="game">
+        <div class="copy">
+          <div class="eyebrow">A spaceflight game by JMB Studios IT</div>
+          <h1>Build. Launch.<br><span>Explore the stars.</span></h1>
+          <p class="lead">Build your own rocket, reach orbit and explore a complete solar system. Plan each mission—and decide what happens next.</p>
+          <div class="actions">
+            <a class="button primary" href="https://play.google.com/store/apps/details?id=com.jmbstudiosit.launchpadhorizon" target="_blank" rel="noopener noreferrer" aria-label="Open LaunchpadHorizon in Google Play Store">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.3 2.8c-.2.3-.3.7-.3 1.2v16c0 .5.1.9.3 1.2l9-9.2-9-9.2Z" fill="#4285F4"/><path d="m15.4 15-3.1-3 3.1-3 5.2 3c.8.5.8 1.3 0 1.8l-5.2 3Z" fill="#34A853"/><path d="m3.3 2.8 12.1 6.2-3.1 3-9-9.2Z" fill="#EA4335"/><path d="m3.3 21.2 12.1-6.2-3.1-3-9 9.2Z" fill="#FBBC04"/></svg>
+              Google Play Store
+            </a>
+            <a class="button secondary" href="#features"><span>Explore the game</span><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h11m-4-4 4 4-4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          </div>
+          <div class="facts" aria-label="Project details"><span>2D spaceflight</span><span>Physics-based</span><span>Flutter + Flame</span></div>
         </div>
-
-        <nav class="toc" aria-label="Table of contents">
-          <h3>Contents</h3>
-          <ol>
-            <li><a href="#en-controller">Data controller</a></li>
-            <li><a href="#en-no-data">No data collection by the app</a></li>
-            <li><a href="#en-local">Local storage on your device</a></li>
-            <li><a href="#en-google">Google Play Store and Android system services</a></li>
-            <li><a href="#en-hosting">Hosting of this website</a></li>
-            <li><a href="#en-children">Children</a></li>
-            <li><a href="#en-rights">Your rights as a data subject</a></li>
-            <li><a href="#en-changes">Changes to this privacy policy</a></li>
-          </ol>
-        </nav>
-
-        <section class="policy" id="en-controller">
-          <h3><span class="num">01</span>Data controller</h3>
-          <p>The controller responsible for data processing within the meaning of the General Data Protection Regulation (GDPR) is:</p>
-          <address>
-            <span class="ph">Johannes Schäfer - JMB Studios IT</span><br>
-            Email: <a href="mailto:jmb.studios25@gmail.com"><span class="ph">jmb.studios25@gmail.com</span></a>
-          </address>
-        </section>
-
-        <section class="policy" id="en-no-data">
-          <h3><span class="num">02</span>No data collection by the app</h3>
-          <p>LaunchpadHorizon is designed as a fully offline app. Playing requires no internet connection, no registration and no user account.</p>
-          <ul>
-            <li>The app <strong>does not collect, store or transmit any personal data</strong> to us as the developer or to any third party.</li>
-            <li>There is <strong>no tracking</strong>, and no cross-device identifiers (e.g. advertising ID) are read.</li>
-            <li><strong>No analytics or statistics services</strong> are integrated.</li>
-            <li>The app contains <strong>no advertising</strong> and no ad networks.</li>
-          </ul>
-          <p>Since we do not receive any data from you through the app, we are not able to identify you as a user of the app.</p>
-        </section>
-
-        <section class="policy" id="en-local">
-          <h3><span class="num">03</span>Local storage on your device</h3>
-          <p>So that you do not lose your progress, the app stores the following content <strong>exclusively locally in the internal storage of your device</strong>:</p>
-          <ul>
-            <li>save games and game progress,</li>
-            <li>rockets and constructions you have built,</li>
-            <li>programmed flight sequences,</li>
-            <li>app settings (e.g. language, sound, graphics).</li>
-          </ul>
-          <p>This data does not leave your device through the app and cannot be accessed by us. It is <strong>completely removed</strong> when you uninstall the app or clear the app's data or storage in the Android settings.</p>
-        </section>
-
-        <section class="policy" id="en-google">
-          <h3><span class="num">04</span>Google Play Store and Android system services</h3>
-          <p>The app is distributed via the Google Play Store. When you download, install and update the app, Google (Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Ireland) processes data such as your Google account and device information under its own responsibility. We have no influence on this. For details, please see <a href="https://policies.google.com/privacy?hl=en" rel="noopener noreferrer" target="_blank">Google's Privacy Policy</a>.</p>
-          <p>Independently of our app, Android offers system features that you control yourself in your device settings, for example:</p>
-          <ul>
-            <li><strong>Device backup:</strong> If you have enabled backup to your Google account, Android may include app data in your personal Google backup. This backup is carried out by Google at your request; we have no access to it.</li>
-            <li><strong>Crash reports:</strong> If you have agreed in Android to share diagnostic or usage data with Google, Google may collect technical information when a crash occurs. Google may provide us as the developer only with aggregated technical reports (e.g. device model, Android version, location of the error) that do not allow us to identify you.</li>
-          </ul>
-        </section>
-
-        <section class="policy" id="en-hosting">
-          <h3><span class="num">05</span>Hosting of this website</h3>
-          <p>This privacy policy is provided via <strong>GitHub Pages</strong>. The provider is GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, USA.</p>
-          <p>When you access this page, the hosting provider automatically processes information in so-called server log files for technical reasons. This may include in particular:</p>
-          <ul>
-            <li>the IP address of the requesting device,</li>
-            <li>date and time of access,</li>
-            <li>the page or file requested,</li>
-            <li>browser type and version, operating system,</li>
-            <li>referrer URL (the previously visited page).</li>
-          </ul>
-          <p>According to GitHub, the IP addresses of visitors to GitHub Pages sites are logged and stored for security purposes. This processing is necessary to deliver the website and to ensure its security and stability. The legal basis is <strong>Art.&nbsp;6(1)(f) GDPR</strong>; our legitimate interest lies in providing this information page securely and reliably.</p>
-          <p>Data may be transferred to the USA in this context. GitHub is certified under the <strong>EU-U.S. Data Privacy Framework</strong>; the transfer is based on the European Commission's adequacy decision (Art.&nbsp;45 GDPR). For more information, please see the <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" rel="noopener noreferrer" target="_blank">GitHub Privacy Statement</a>.</p>
-          <p><strong>Cookies, tracking, external content:</strong> This website does not set any cookies itself, does not use any analytics or tracking services and does not load any external fonts or scripts. The language switch (DE/EN) works entirely in your browser and does not store anything on your device.</p>
-        </section>
-
-        <section class="policy" id="en-children">
-          <h3><span class="num">06</span>Children</h3>
-          <p>As the app does not collect any personal data, no personal data of children or young people is processed through the app either.</p>
-        </section>
-
-        <section class="policy" id="en-rights">
-          <h3><span class="num">07</span>Your rights as a data subject</h3>
-          <p>Where we process personal data about you (for example, if you contact us by email), you have the following rights under the GDPR:</p>
-          <ul>
-            <li><strong>access</strong> to the data stored about you (Art.&nbsp;15 GDPR),</li>
-            <li><strong>rectification</strong> of inaccurate data (Art.&nbsp;16 GDPR),</li>
-            <li><strong>erasure</strong> of your data (Art.&nbsp;17 GDPR),</li>
-            <li><strong>restriction of processing</strong> (Art.&nbsp;18 GDPR),</li>
-            <li><strong>data portability</strong> (Art.&nbsp;20 GDPR),</li>
-            <li><strong>objection</strong> to processing based on Art.&nbsp;6(1)(f) GDPR on grounds relating to your particular situation (Art.&nbsp;21 GDPR),</li>
-            <li><strong>lodging a complaint with a data protection supervisory authority</strong> (Art.&nbsp;77 GDPR), in particular in the Member State of your habitual residence, place of work or place of the alleged infringement. The authority responsible for us is: <span class="ph">LDI NRW</span>.</li>
-          </ul>
-          <p><strong>Contact by email:</strong> If you write to us, we process your email address and the content of your message solely to handle your request (Art.&nbsp;6(1)(b) or (f) GDPR) and delete them as soon as they are no longer needed for this purpose and no statutory retention obligations apply.</p>
-          <p>For any questions about data protection and to exercise your rights, you can reach us at: <a href="mailto:jmb.studios25@gmail.com"><span class="ph">jmb.studios25@gmail.com</span></a></p>
-          <p class="note">Note: Since the app does not send any data to us, we generally do not hold any personal data about your use of the app. You can delete the data on your device yourself at any time (see section&nbsp;3).</p>
-        </section>
-
-        <section class="policy" id="en-changes">
-          <h3><span class="num">08</span>Changes to this privacy policy</h3>
-          <p>We will update this privacy policy if the app, its features or the legal requirements change. The version published on this page applies.</p>
-          <p class="muted">Last updated: December 2026</p>
-          <p class="muted">In case of any discrepancy between the German and English versions, the German version shall prevail.</p>
-        </section>
-      </article>
-
-    </div>
+        <div class="scene" role="img" aria-label="A rocket rises above a planet horizon into a starry sky">
+          <svg viewBox="0 0 440 300" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <defs><radialGradient id="glow-en" cx="50%" cy="50%" r="50%"><stop stop-color="#65b9ff" stop-opacity=".2"/><stop offset="1" stop-color="#65b9ff" stop-opacity="0"/></radialGradient><linearGradient id="earth-en" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#1c4786"/><stop offset="1" stop-color="#08152d"/></linearGradient><linearGradient id="flame-en" x1=".5" y1="0" x2=".5" y2="1"><stop stop-color="#fff5c5"/><stop offset=".35" stop-color="#ffb248"/><stop offset="1" stop-color="#f06827" stop-opacity="0"/></linearGradient></defs>
+            <ellipse cx="229" cy="170" rx="198" ry="160" fill="url(#glow-en)"/><g fill="#dceaff" opacity=".8"><circle cx="44" cy="45" r="1.3"/><circle cx="103" cy="31" r="1.7"/><circle cx="360" cy="47" r="1.3"/><circle cx="398" cy="105" r="1.8"/><circle cx="326" cy="25" r="1"/><circle cx="69" cy="113" r="1.1"/><circle cx="287" cy="79" r="1.2"/><circle cx="376" cy="163" r="1"/><circle cx="146" cy="54" r=".9"/><circle cx="22" cy="153" r="1"/></g><circle cx="360" cy="53" r="15" fill="#ffd88b" opacity=".1"/><circle cx="360" cy="53" r="5" fill="#fff0c8"/><path d="M12 232Q214 112 428 232V320H12Z" fill="url(#earth-en)"/><path d="M12 232Q214 112 428 232" fill="none" stroke="#58adff" stroke-width="2.5"/><path d="M12 235Q214 115 428 235" fill="none" stroke="#9bdbff" stroke-opacity=".27" stroke-width="9"/><path d="M206 188 217 217 228 188Z" fill="url(#flame-en)"/><path d="M220 46Q203 64 200 104L204 170 220 181 236 170 240 104Q237 64 220 46Z" fill="#f0f5ff"/><path d="M220 46Q237 64 240 104L236 170 220 181Z" fill="#b9c9df"/><path d="M204 131 186 164 203 159M236 131 254 164 237 159" fill="#347fd4"/><path d="M203 98H237" stroke="#398fe9" stroke-width="6"/><circle cx="220" cy="119" r="8" fill="#0c1a34" stroke="#438ff0" stroke-width="4"/>
+          </svg>
+        </div>
+      </section>
+      <section class="feature-band" id="features">
+        <div class="wrap features">
+          <div class="section-head"><h2>Your mission starts on the ground</h2><p>From the first part to a flight across the solar system, you control every step.</p></div>
+          <div class="cards">
+            <article class="card"><svg class="card-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3v18M6 7h12M7 7v5l5 3 5-3V7M9 21l3-6 3 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><h3>Build rockets</h3><p>Combine tanks, engines and other parts to create your own spacecraft.</p></article>
+            <article class="card"><svg class="card-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="1.5"/><ellipse cx="12" cy="12" rx="11" ry="4.3" transform="rotate(-28 12 12)" stroke="currentColor" stroke-width="1.5"/><circle cx="17.5" cy="7.2" r="1.6" fill="currentColor"/></svg><h3>Plan flights</h3><p>Use trajectory previews and maneuver nodes to set a course for the solar system.</p></article>
+            <article class="card"><svg class="card-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M8 5 4 8l4 3M16 5l4 3-4 3M14 4l-4 16" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><h3>Program controls</h3><p>Automate missions with visual blocks or write Python commands.</p></article>
+          </div>
+          <div class="explore"><div><h2>From the first flight to distant worlds</h2><p>LaunchpadHorizon combines modular rocket building with playable flight physics, orbits, staging, docking and landing. Experiment freely in Sandbox mode, or follow the “First Flight” tutorial as you get started.</p></div><a class="button secondary" href="https://play.google.com/store/apps/details?id=com.jmbstudiosit.launchpadhorizon" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.3 2.8c-.2.3-.3.7-.3 1.2v16c0 .5.1.9.3 1.2l9-9.2-9-9.2Z" fill="#4285F4"/><path d="m15.4 15-3.1-3 3.1-3 5.2 3c.8.5.8 1.3 0 1.8l-5.2 3Z" fill="#34A853"/><path d="m3.3 2.8 12.1 6.2-3.1 3-9-9.2Z" fill="#EA4335"/><path d="m3.3 21.2 12.1-6.2-3.1-3-9 9.2Z" fill="#FBBC04"/></svg><span>View on Google Play</span></a></div>
+        </div>
+      </section>
+    </article>
   </main>
-
-  <footer class="site">
+  <footer>
     <div class="wrap footer-inner">
-      <p>© 2026 JMB Studios IT · LaunchpadHorizon</p>
-      <p data-lang="de" lang="de">Stand: Dezember 2026</p>
-      <p data-lang="en" lang="en" hidden>Last updated: December 2026</p>
+      <div><strong>LaunchpadHorizon</strong> · <span data-lang="de">Ein Projekt von JMB Studios IT</span><span data-lang="en" hidden>A project by JMB Studios IT</span></div>
+      <nav class="footer-links" aria-label="Rechtliche Informationen"><a data-lang="de" href="privacy.html?lang=de">Datenschutzerklärung</a><a data-lang="en" href="privacy.html?lang=en" hidden>Privacy Policy</a></nav>
     </div>
   </footer>
-
   <script>
-    (function () {
+    (function(){
       "use strict";
-
-      var TITLES = {
-        de: "LaunchpadHorizon – Datenschutzerklärung",
-        en: "LaunchpadHorizon – Privacy Policy"
-      };
-
-      var buttons = document.querySelectorAll("[data-set-lang]");
-      var blocks = document.querySelectorAll("[data-lang]");
-
-      function setLang(lang, updateUrl) {
-        if (lang !== "de" && lang !== "en") { lang = "de"; }
-
-        for (var i = 0; i < blocks.length; i++) {
-          blocks[i].hidden = blocks[i].getAttribute("data-lang") !== lang;
-        }
-        for (var j = 0; j < buttons.length; j++) {
-          buttons[j].setAttribute(
-            "aria-pressed",
-            buttons[j].getAttribute("data-set-lang") === lang ? "true" : "false"
-          );
-        }
-
-        document.documentElement.lang = lang;
-        document.title = TITLES[lang];
-
-        // Sprache nur in der URL (?lang=en) abbilden – keine Cookies, kein localStorage.
-        if (updateUrl && window.history && window.history.replaceState) {
-          try {
-            var url = new URL(window.location.href);
-            if (lang === "de") { url.searchParams.delete("lang"); }
-            else { url.searchParams.set("lang", lang); }
-            url.hash = "";
-            window.history.replaceState(null, "", url.toString());
-          } catch (e) { /* ältere Browser: URL bleibt unverändert */ }
-        }
-      }
-
-      function initialLang() {
-        try {
-          var param = new URLSearchParams(window.location.search).get("lang");
-          if (param === "de" || param === "en") { return param; }
-        } catch (e) { /* ignorieren */ }
-
-        var hash = window.location.hash || "";
-        if (hash.indexOf("#en-") === 0) { return "en"; }
-        if (hash.indexOf("#de-") === 0) { return "de"; }
-
-        var nav = (navigator.languages && navigator.languages[0]) || navigator.language || "de";
-        return nav.toLowerCase().indexOf("de") === 0 ? "de" : "en";
-      }
-
-      for (var k = 0; k < buttons.length; k++) {
-        buttons[k].addEventListener("click", function () {
-          setLang(this.getAttribute("data-set-lang"), true);
-          window.scrollTo(0, 0);
+      var buttons=document.querySelectorAll("[data-set-lang]"),blocks=document.querySelectorAll("[data-lang]");
+      var titles={de:"LaunchpadHorizon – Baue, starte, entdecke das All",en:"LaunchpadHorizon – Build, launch, explore the stars"};
+      function setLang(lang,updateUrl){
+        if(lang!=="de"&&lang!=="en")lang="de";
+        blocks.forEach(function(el){el.hidden=el.getAttribute("data-lang")!==lang;});
+        buttons.forEach(function(el){el.setAttribute("aria-pressed",el.getAttribute("data-set-lang")===lang?"true":"false");});
+        document.documentElement.lang=lang;document.title=titles[lang];
+        document.querySelectorAll("[data-lang]").forEach(function(el){
+          if(el.tagName==="A"&&el.hidden)el.setAttribute("tabindex","-1");else if(el.tagName==="A")el.removeAttribute("tabindex");
         });
+        if(updateUrl&&window.history&&window.history.replaceState){
+          try{var u=new URL(window.location.href);if(lang==="de")u.searchParams.delete("lang");else u.searchParams.set("lang",lang);window.history.replaceState(null,"",u.toString());}catch(e){}
+        }
       }
-
-      setLang(initialLang(), false);
+      var initial="de";
+      try{var q=new URLSearchParams(location.search).get("lang");if(q==="de"||q==="en")initial=q;else if(!navigator.language||navigator.language.toLowerCase().indexOf("de")!==0)initial="en";}catch(e){}
+      buttons.forEach(function(b){b.addEventListener("click",function(){setLang(b.getAttribute("data-set-lang"),true);});});
+      setLang(initial,false);
     })();
   </script>
 </body>
