@@ -8,66 +8,77 @@
   <title>LaunchpadHorizon – Baue, starte, entdecke das All</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='13' fill='%23060c20'/%3E%3Cpath d='M0 47Q32 27 64 47V64H0Z' fill='%23132e5d'/%3E%3Cpath d='M0 47Q32 27 64 47' fill='none' stroke='%2356a8ff' stroke-width='2'/%3E%3Cpath d='M31 12 23 43l9-4 9 4-8-31Z' fill='%23f0f5ff'/%3E%3Cpath d='m29 43-3 15 7-14Z' fill='%23ff9a45'/%3E%3C/svg%3E">
   <style>
-    :root{color-scheme:dark;--bg:#050a17;--panel:#0b1528;--line:#1a2942;--text:#f0f5ff;--muted:#a9b8d0;--blue:#56a8ff;--cyan:#7ddcff;--orange:#ff9a45;--font:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+    :root {
+      color-scheme: dark; --bg:#050a17; --text:#f0f5ff; --muted:#b7c5dc;
+      --blue:#68b5ff; --cyan:#92e4ff; --orange:#ffad63;
+      --glass:rgba(15,29,52,.48); --glass-border:rgba(204,225,255,.16);
+      --font:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+    }
     *{box-sizing:border-box}
     html{scroll-behavior:smooth}
-    body{margin:0;background:var(--bg);color:var(--text);font:16px/1.65 var(--font);-webkit-font-smoothing:antialiased}
+    body{margin:0;color:var(--text);font:16px/1.65 var(--font);-webkit-font-smoothing:antialiased;min-height:100vh;background:radial-gradient(760px 480px at 82% 18%,rgba(54,117,207,.18),transparent 70%),radial-gradient(620px 420px at 8% 38%,rgba(47,93,161,.14),transparent 68%),linear-gradient(180deg,#070d1d,#050a17 66%,#071021)}
+    body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.22;background-image:radial-gradient(1px 1px at 18% 22%,#d9e8ff 60%,transparent),radial-gradient(1px 1px at 72% 14%,#d9e8ff 60%,transparent),radial-gradient(1px 1px at 86% 54%,#d9e8ff 60%,transparent),radial-gradient(1px 1px at 42% 76%,#d9e8ff 60%,transparent);background-size:360px 280px,430px 340px,510px 380px,600px 460px}
     a{color:inherit;text-underline-offset:4px}
-    a:focus-visible,button:focus-visible{outline:2px solid var(--orange);outline-offset:3px;border-radius:5px}
-    .skip{position:absolute;left:-9999px;top:8px;z-index:5;padding:8px 12px;background:var(--orange);color:#111}
+    a:focus-visible,button:focus-visible{outline:2px solid var(--orange);outline-offset:4px;border-radius:6px}
+    .skip{position:absolute;left:-9999px;top:8px;z-index:50;padding:8px 12px;border-radius:8px;background:var(--orange);color:#111}
     .skip:focus{left:12px}
-    .wrap{width:min(1120px,calc(100% - 48px));margin:auto}
-    .top{border-bottom:1px solid var(--line);background:rgba(5,10,23,.9)}
-    .top-inner{min-height:74px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+    .wrap{width:min(1120px,calc(100% - 48px));margin-inline:auto}
+    .top{position:sticky;top:0;z-index:20;border-bottom:1px solid rgba(204,225,255,.1);background:rgba(5,10,23,.62);backdrop-filter:blur(22px) saturate(145%);-webkit-backdrop-filter:blur(22px) saturate(145%)}
+    .top-inner{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:20px}
     .brand{display:flex;align-items:center;gap:11px;text-decoration:none;font-size:15px;font-weight:650;letter-spacing:.01em}
-    .brand img{width:37px;height:37px;flex:none;border-radius:9px}
-    .brand em{font-style:normal;color:var(--blue)}
-    .nav{display:flex;align-items:center;gap:25px;color:var(--muted);font-size:13px}
-    .nav a{text-decoration:none}.nav a:hover{color:var(--cyan)}
-    .lang{display:flex;padding:3px;border:1px solid var(--line);border-radius:999px}
-    .lang button{border:0;border-radius:999px;background:transparent;padding:7px 10px;color:var(--muted);font:600 11px var(--font);cursor:pointer}
-    .lang button[aria-pressed=true]{background:var(--blue);color:#061326}
-    .hero{position:relative;isolation:isolate;overflow:hidden;min-height:470px;display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:24px;padding:62px 0 54px}
-    .hero:before{content:"";position:absolute;z-index:-1;inset:0;background:radial-gradient(ellipse at 82% 29%,rgba(57,133,223,.15),transparent 40%),linear-gradient(180deg,#071022,#071022 60%,#0a1a34)}
+    .brand img{width:38px;height:38px;flex:none;border-radius:10px}
+    .brand em{color:var(--blue);font-style:normal}
+    .nav{display:flex;align-items:center;gap:24px;color:var(--muted);font-size:13px}
+    .nav a{text-decoration:none;transition:color .18s ease}.nav a:hover{color:var(--cyan)}
+    .lang{display:flex;gap:2px;padding:4px;border:1px solid var(--glass-border);border-radius:999px;background:rgba(255,255,255,.045);backdrop-filter:blur(16px)}
+    .lang button{min-width:38px;border:0;border-radius:999px;padding:7px 9px;color:var(--muted);background:transparent;font:600 11px var(--font);cursor:pointer}
+    .lang button[aria-pressed="true"]{color:#071629;background:#b9e3ff}
+    .hero{position:relative;isolation:isolate;overflow:hidden;min-height:490px;margin-top:30px;padding:56px 56px 48px;display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:24px;border:1px solid var(--glass-border);border-radius:28px;background:linear-gradient(135deg,rgba(18,33,58,.68),rgba(8,15,30,.44) 64%,rgba(11,24,45,.58));box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 26px 90px rgba(0,0,0,.28);backdrop-filter:blur(22px) saturate(135%);-webkit-backdrop-filter:blur(22px) saturate(135%)}
+    .hero::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 82% 28%,rgba(76,158,255,.17),transparent 43%),linear-gradient(120deg,rgba(255,255,255,.055),transparent 40%)}
     .copy{max-width:570px}
     .eyebrow{display:flex;align-items:center;gap:9px;color:var(--cyan);font-size:11px;font-weight:650;letter-spacing:.15em;text-transform:uppercase}
-    .eyebrow:before{content:"";width:20px;height:1px;background:currentColor}
-    h1{margin:17px 0 17px;font-size:clamp(39px,6vw,67px);line-height:1.02;letter-spacing:-.05em;font-weight:650}
+    .eyebrow::before{content:"";width:20px;height:1px;background:currentColor}
+    h1{margin:17px 0;font-size:clamp(39px,6vw,67px);line-height:1.02;letter-spacing:-.05em;font-weight:650}
     h1 span{color:var(--blue)}
-    .lead{max-width:510px;margin:0;color:#bdcbe0;font-size:17px;line-height:1.75}
-    .actions{display:flex;flex-wrap:wrap;gap:11px;margin-top:27px}
-    .button{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:45px;padding:0 16px;border:1px solid var(--line);border-radius:8px;text-decoration:none;font-size:13px;font-weight:650;transition:transform .16s ease,border-color .16s ease}
-    .button:hover{transform:translateY(-1px)}
-    .button svg{width:19px;height:19px;flex:none}
-    .button.primary{background:#edf5ff;border-color:#edf5ff;color:#0a1730}
-    .button.secondary{background:rgba(255,255,255,.025);color:var(--text)}
-    .facts{display:flex;flex-wrap:wrap;gap:8px;margin-top:25px}
-    .facts span{border:1px solid var(--line);border-radius:999px;padding:5px 10px;background:rgba(7,15,31,.54);color:#bdcbe0;font-size:11px}
+    .lead{max-width:510px;margin:0;color:#c3cee0;font-size:17px;line-height:1.75}
+    .actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin:16px 0 0 -12px}
+    .play-link{display:inline-flex;align-items:center;min-height:84px;padding:12px;border-radius:14px;text-decoration:none;transition:transform .18s ease,background .18s ease}
+    .play-link:hover{transform:translateY(-2px);background:rgba(255,255,255,.035)}
+    .play-link img{display:block;width:auto;height:58px}
+    .button{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:44px;padding:0 15px;border:1px solid var(--glass-border);border-radius:12px;color:var(--text);text-decoration:none;font-size:13px;font-weight:600;background:rgba(255,255,255,.055);box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 8px 24px rgba(0,0,0,.14);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);transition:transform .18s ease,border-color .18s ease,background .18s ease}
+    .button:hover{transform:translateY(-1px);border-color:rgba(146,228,255,.34);background:rgba(255,255,255,.085)}
+    .button svg{width:16px;height:16px;flex:none;color:var(--cyan)}
+    .facts{display:flex;flex-wrap:wrap;gap:8px;margin-top:15px}
+    .facts span{padding:5px 10px;border:1px solid rgba(204,225,255,.13);border-radius:999px;background:rgba(255,255,255,.035);color:#c1cde0;font-size:11px}
     .scene{display:grid;place-items:center;min-height:350px}
-    .scene svg{width:min(100%,480px);height:auto;overflow:visible}
-    .feature-band{border-block:1px solid var(--line);background:#080f1f}
-    .features{padding:42px 0 48px}
-    .section-head{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:21px}
+    .game-art{width:min(100%,390px);margin:0;padding:12px;border:1px solid rgba(204,225,255,.16);border-radius:28px;background:linear-gradient(145deg,rgba(255,255,255,.1),rgba(255,255,255,.035));box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 25px 70px rgba(0,0,0,.32);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px)}
+    .game-art img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:19px}
+    @media(max-width:760px){.game-art{width:min(100%,350px)}}
+    .feature-band{margin-top:44px}
+    .features{padding:16px 0 50px}
+    .section-head{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:19px}
     h2{margin:0;font-size:clamp(23px,3vw,30px);line-height:1.2;letter-spacing:-.03em;font-weight:600}
     .section-head p{max-width:400px;margin:0;color:var(--muted);font-size:13px}
     .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-    .card{min-height:172px;padding:21px;border:1px solid var(--line);border-radius:13px;background:linear-gradient(145deg,rgba(17,30,53,.86),rgba(10,18,34,.86))}
+    .card{min-height:176px;padding:21px;border:1px solid rgba(204,225,255,.14);border-radius:18px;background:linear-gradient(145deg,rgba(20,36,62,.56),rgba(8,17,33,.42));box-shadow:inset 0 1px 0 rgba(255,255,255,.09),0 18px 50px rgba(0,0,0,.16);backdrop-filter:blur(18px) saturate(130%);-webkit-backdrop-filter:blur(18px) saturate(130%);transition:transform .2s ease,border-color .2s ease,background .2s ease}
+    .card:hover{transform:translateY(-3px);border-color:rgba(146,228,255,.26);background:linear-gradient(145deg,rgba(25,44,74,.68),rgba(10,20,38,.52))}
     .card-icon{width:26px;height:26px;margin-bottom:15px;color:var(--cyan)}
     .card h3{margin:0 0 6px;font-size:16px;font-weight:600}
     .card p{margin:0;color:var(--muted);font-size:13px;line-height:1.65}
-    .explore{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:31px 0 36px}
-    .explore p{max-width:670px;margin:8px 0 0;color:var(--muted);font-size:13px}
-    .explore .button{white-space:nowrap}
-    footer{border-top:1px solid var(--line);background:#040812}
-    .footer-inner{min-height:70px;display:flex;align-items:center;justify-content:space-between;gap:20px;color:var(--muted);font-size:12px}
-    .footer-inner strong{color:var(--text);font-weight:550}
+    .explore{margin-top:17px;padding:24px 25px;display:flex;align-items:center;gap:22px;border:1px solid rgba(204,225,255,.13);border-radius:18px;background:linear-gradient(120deg,rgba(19,34,58,.55),rgba(10,19,36,.38));box-shadow:inset 0 1px 0 rgba(255,255,255,.08);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+    .explore h2{font-size:20px}
+    .explore p{max-width:780px;margin:7px 0 0;color:var(--muted);font-size:13px}
+    footer{border-top:1px solid rgba(204,225,255,.1);background:rgba(5,10,23,.5);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+    .footer-inner{min-height:78px;display:flex;align-items:center;justify-content:space-between;gap:20px;color:var(--muted);font-size:12px}
+    .footer-inner strong{color:var(--text);font-weight:600}
+    .footer-brand small{display:block;margin-top:3px;color:#91a1bb;font-size:10px}
     .footer-links{display:flex;gap:20px}
-    .footer-links a{text-decoration:none;color:#c6d3e7}
-    .footer-links a:hover{color:var(--cyan)}
+    .footer-links a{color:#d3deef;text-decoration:none}.footer-links a:hover{color:var(--cyan)}
     [hidden]{display:none!important}
-    @media(max-width:760px){.hero{grid-template-columns:1fr;padding:48px 0 25px;gap:2px}.copy{position:relative;z-index:1}.scene{min-height:245px;margin-top:-3px}.scene svg{width:min(92%,390px)}.section-head{display:block}.section-head p{margin-top:9px}.cards{grid-template-columns:1fr}.card{min-height:0;display:grid;grid-template-columns:36px 1fr;column-gap:12px;padding:16px}.card-icon{grid-row:span 2;margin:1px 0 0}.card h3{align-self:end}.card p{align-self:start}.explore{align-items:flex-start;flex-direction:column}.footer-inner{align-items:flex-start;flex-direction:column;justify-content:center;padding:17px 0}.wrap{width:min(100% - 36px,1120px)}}
-    @media(max-width:470px){.top-inner{min-height:65px}.nav{gap:12px}.nav .hide-small{display:none}.brand{font-size:14px}.hero{padding-top:38px}h1{font-size:43px}.lead{font-size:15px}.scene{min-height:210px}.footer-links{gap:16px}}
-    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.button{transition:none}.button:hover{transform:none}}
+    @supports not ((backdrop-filter:blur(1px))){.top,footer{background:rgba(5,10,23,.94)}.hero,.card,.explore{background:rgba(12,22,40,.94)}}
+    @media(max-width:760px){.hero{grid-template-columns:1fr;gap:0;padding:42px 28px 25px}.copy{position:relative;z-index:1}.scene{min-height:245px;margin-top:-3px}.game-art{width:min(92%,350px)}.section-head{display:block}.section-head p{margin-top:9px}.cards{grid-template-columns:1fr}.card{min-height:0;display:grid;grid-template-columns:36px 1fr;column-gap:12px;padding:16px}.card-icon{grid-row:span 2;margin:1px 0 0}.card h3{align-self:end}.card p{align-self:start}.explore{align-items:flex-start}.footer-inner{align-items:flex-start;flex-direction:column;justify-content:center;padding:17px 0}}
+    @media(max-width:470px){.wrap{width:min(100% - 36px,1120px)}.top-inner{min-height:66px}.nav{gap:12px}.nav .hide-small{display:none}.brand{font-size:14px}.hero{margin-top:18px;padding:34px 20px 20px;border-radius:22px}h1{font-size:43px}.lead{font-size:15px}.scene{min-height:210px}.actions{margin-left:-10px;gap:4px}.play-link{min-height:76px;padding:10px}.play-link img{height:51px}.explore{padding:18px}.footer-links{gap:16px}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition-duration:.01ms!important;scroll-behavior:auto!important}}
   </style>
 </head>
 <body>
@@ -96,25 +107,12 @@
           <h1>Baue. Starte.<br><span>Entdecke das All.</span></h1>
           <p class="lead">Konstruiere deine eigene Rakete, bring sie in den Orbit und erkunde ein ganzes Sonnensystem. Du planst die Mission – und steuerst, was als Nächstes passiert.</p>
           <div class="actions">
-            <a class="button primary" href="https://play.google.com/store/apps/details?id=com.jmbstudiosit.launchpadhorizon" target="_blank" rel="noopener noreferrer" aria-label="LaunchpadHorizon im Google Play Store öffnen">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.3 2.8c-.2.3-.3.7-.3 1.2v16c0 .5.1.9.3 1.2l9-9.2-9-9.2Z" fill="#4285F4"/><path d="m15.4 15-3.1-3 3.1-3 5.2 3c.8.5.8 1.3 0 1.8l-5.2 3Z" fill="#34A853"/><path d="m3.3 2.8 12.1 6.2-3.1 3-9-9.2Z" fill="#EA4335"/><path d="m3.3 21.2 12.1-6.2-3.1-3-9 9.2Z" fill="#FBBC04"/></svg>
-              Google Play Store
-            </a>
+            <a class="play-link" href="https://play.google.com/store/apps/details?id=com.jmbstudiosit.launchpadhorizon" target="_blank" rel="noopener noreferrer" aria-label="LaunchpadHorizon im Google Play Store öffnen"><img src="assets/google-play-badge-de.png" alt="Jetzt bei Google Play"></a>
             <a class="button secondary" href="#funktionen"><span data-lang="de">Das Spiel entdecken</span><span data-lang="en" hidden>Explore the game</span><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h11m-4-4 4 4-4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
           </div>
           <div class="facts" aria-label="Projektmerkmale"><span>2D-Raumfahrt</span><span>Physikbasiert</span><span>Flutter + Flame</span></div>
         </div>
-        <div class="scene" role="img" aria-label="Eine Rakete steigt über dem Planetenhorizont in den Sternenhimmel">
-          <svg viewBox="0 0 440 300" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-            <defs><radialGradient id="glow" cx="50%" cy="50%" r="50%"><stop stop-color="#65b9ff" stop-opacity=".2"/><stop offset="1" stop-color="#65b9ff" stop-opacity="0"/></radialGradient><linearGradient id="earth" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#1c4786"/><stop offset="1" stop-color="#08152d"/></linearGradient><linearGradient id="flame" x1=".5" y1="0" x2=".5" y2="1"><stop stop-color="#fff5c5"/><stop offset=".35" stop-color="#ffb248"/><stop offset="1" stop-color="#f06827" stop-opacity="0"/></linearGradient></defs>
-            <ellipse cx="229" cy="170" rx="198" ry="160" fill="url(#glow)"/>
-            <g fill="#dceaff" opacity=".8"><circle cx="44" cy="45" r="1.3"/><circle cx="103" cy="31" r="1.7"/><circle cx="360" cy="47" r="1.3"/><circle cx="398" cy="105" r="1.8"/><circle cx="326" cy="25" r="1"/><circle cx="69" cy="113" r="1.1"/><circle cx="287" cy="79" r="1.2"/><circle cx="376" cy="163" r="1"/><circle cx="146" cy="54" r=".9"/><circle cx="22" cy="153" r="1"/></g>
-            <circle cx="360" cy="53" r="15" fill="#ffd88b" opacity=".1"/><circle cx="360" cy="53" r="5" fill="#fff0c8"/>
-            <path d="M12 232Q214 112 428 232V320H12Z" fill="url(#earth)"/><path d="M12 232Q214 112 428 232" fill="none" stroke="#58adff" stroke-width="2.5"/><path d="M12 235Q214 115 428 235" fill="none" stroke="#9bdbff" stroke-opacity=".27" stroke-width="9"/>
-            <path d="M206 188 217 217 228 188Z" fill="url(#flame)"/>
-            <path d="M220 46Q203 64 200 104L204 170 220 181 236 170 240 104Q237 64 220 46Z" fill="#f0f5ff"/><path d="M220 46Q237 64 240 104L236 170 220 181Z" fill="#b9c9df"/><path d="M204 131 186 164 203 159M236 131 254 164 237 159" fill="#347fd4"/><path d="M203 98H237" stroke="#398fe9" stroke-width="6"/><circle cx="220" cy="119" r="8" fill="#0c1a34" stroke="#438ff0" stroke-width="4"/>
-          </svg>
-        </div>
+        <div class="scene"><figure class="game-art"><img src="assets/launchpadhorizon-icon.png" alt="LaunchpadHorizon-Rakete über dem Planetenhorizont im originalen App-Artwork"></figure></div>
       </section>
       <section class="feature-band" id="funktionen">
         <div class="wrap features">
@@ -124,7 +122,7 @@
             <article class="card"><svg class="card-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="1.5"/><ellipse cx="12" cy="12" rx="11" ry="4.3" transform="rotate(-28 12 12)" stroke="currentColor" stroke-width="1.5"/><circle cx="17.5" cy="7.2" r="1.6" fill="currentColor"/></svg><h3>Flüge planen</h3><p>Nutze Bahnvorschau und Manöverknoten, um Ziele im Sonnensystem anzusteuern.</p></article>
             <article class="card"><svg class="card-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M8 5 4 8l4 3M16 5l4 3-4 3M14 4l-4 16" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><h3>Steuerung programmieren</h3><p>Automatisiere Missionen mit visuellen Blöcken oder schreibe Python-Befehle.</p></article>
           </div>
-          <div class="explore"><div><h2>Vom ersten Flug bis zu fernen Welten</h2><p>LaunchpadHorizon verbindet einen modularen Raketenbau mit spielbarer Flugphysik, Umlaufbahnen, Stufentrennung, Kopplung und Landung. Im Sandbox-Modus kannst du frei ausprobieren; das Tutorial „Erster Flug“ begleitet dich beim Einstieg.</p></div><a class="button secondary" href="https://play.google.com/store/apps/details?id=com.jmbstudiosit.launchpadhorizon" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.3 2.8c-.2.3-.3.7-.3 1.2v16c0 .5.1.9.3 1.2l9-9.2-9-9.2Z" fill="#4285F4"/><path d="m15.4 15-3.1-3 3.1-3 5.2 3c.8.5.8 1.3 0 1.8l-5.2 3Z" fill="#34A853"/><path d="m3.3 2.8 12.1 6.2-3.1 3-9-9.2Z" fill="#EA4335"/><path d="m3.3 21.2 12.1-6.2-3.1-3-9 9.2Z" fill="#FBBC04"/></svg><span data-lang="de">Bei Google Play ansehen</span><span data-lang="en" hidden>View on Google Play</span></a></div>
+          <div class="explore"><div><h2>Vom ersten Flug bis zu fernen Welten</h2><p>LaunchpadHorizon verbindet einen modularen Raketenbau mit spielbarer Flugphysik, Umlaufbahnen, Stufentrennung, Kopplung und Landung. Im Sandbox-Modus kannst du frei ausprobieren; das Tutorial „Erster Flug“ begleitet dich beim Einstieg.</p></div></div>
         </div>
       </section>
     </article>
@@ -135,20 +133,12 @@
           <h1>Build. Launch.<br><span>Explore the stars.</span></h1>
           <p class="lead">Build your own rocket, reach orbit and explore a complete solar system. Plan each mission—and decide what happens next.</p>
           <div class="actions">
-            <a class="button primary" href="https://play.google.com/store/apps/details?id=com.jmbstudiosit.launchpadhorizon" target="_blank" rel="noopener noreferrer" aria-label="Open LaunchpadHorizon in Google Play Store">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.3 2.8c-.2.3-.3.7-.3 1.2v16c0 .5.1.9.3 1.2l9-9.2-9-9.2Z" fill="#4285F4"/><path d="m15.4 15-3.1-3 3.1-3 5.2 3c.8.5.8 1.3 0 1.8l-5.2 3Z" fill="#34A853"/><path d="m3.3 2.8 12.1 6.2-3.1 3-9-9.2Z" fill="#EA4335"/><path d="m3.3 21.2 12.1-6.2-3.1-3-9 9.2Z" fill="#FBBC04"/></svg>
-              Google Play Store
-            </a>
+            <a class="play-link" href="https://play.google.com/store/apps/details?id=com.jmbstudiosit.launchpadhorizon" target="_blank" rel="noopener noreferrer" aria-label="Open LaunchpadHorizon on Google Play"><img src="assets/google-play-badge-en.png" alt="Get it on Google Play"></a>
             <a class="button secondary" href="#features"><span>Explore the game</span><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h11m-4-4 4 4-4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
           </div>
           <div class="facts" aria-label="Project details"><span>2D spaceflight</span><span>Physics-based</span><span>Flutter + Flame</span></div>
         </div>
-        <div class="scene" role="img" aria-label="A rocket rises above a planet horizon into a starry sky">
-          <svg viewBox="0 0 440 300" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-            <defs><radialGradient id="glow-en" cx="50%" cy="50%" r="50%"><stop stop-color="#65b9ff" stop-opacity=".2"/><stop offset="1" stop-color="#65b9ff" stop-opacity="0"/></radialGradient><linearGradient id="earth-en" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#1c4786"/><stop offset="1" stop-color="#08152d"/></linearGradient><linearGradient id="flame-en" x1=".5" y1="0" x2=".5" y2="1"><stop stop-color="#fff5c5"/><stop offset=".35" stop-color="#ffb248"/><stop offset="1" stop-color="#f06827" stop-opacity="0"/></linearGradient></defs>
-            <ellipse cx="229" cy="170" rx="198" ry="160" fill="url(#glow-en)"/><g fill="#dceaff" opacity=".8"><circle cx="44" cy="45" r="1.3"/><circle cx="103" cy="31" r="1.7"/><circle cx="360" cy="47" r="1.3"/><circle cx="398" cy="105" r="1.8"/><circle cx="326" cy="25" r="1"/><circle cx="69" cy="113" r="1.1"/><circle cx="287" cy="79" r="1.2"/><circle cx="376" cy="163" r="1"/><circle cx="146" cy="54" r=".9"/><circle cx="22" cy="153" r="1"/></g><circle cx="360" cy="53" r="15" fill="#ffd88b" opacity=".1"/><circle cx="360" cy="53" r="5" fill="#fff0c8"/><path d="M12 232Q214 112 428 232V320H12Z" fill="url(#earth-en)"/><path d="M12 232Q214 112 428 232" fill="none" stroke="#58adff" stroke-width="2.5"/><path d="M12 235Q214 115 428 235" fill="none" stroke="#9bdbff" stroke-opacity=".27" stroke-width="9"/><path d="M206 188 217 217 228 188Z" fill="url(#flame-en)"/><path d="M220 46Q203 64 200 104L204 170 220 181 236 170 240 104Q237 64 220 46Z" fill="#f0f5ff"/><path d="M220 46Q237 64 240 104L236 170 220 181Z" fill="#b9c9df"/><path d="M204 131 186 164 203 159M236 131 254 164 237 159" fill="#347fd4"/><path d="M203 98H237" stroke="#398fe9" stroke-width="6"/><circle cx="220" cy="119" r="8" fill="#0c1a34" stroke="#438ff0" stroke-width="4"/>
-          </svg>
-        </div>
+        <div class="scene"><figure class="game-art"><img src="assets/launchpadhorizon-icon.png" alt="LaunchpadHorizon rocket above the planet horizon in the original app artwork"></figure></div>
       </section>
       <section class="feature-band" id="features">
         <div class="wrap features">
@@ -158,14 +148,14 @@
             <article class="card"><svg class="card-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="1.5"/><ellipse cx="12" cy="12" rx="11" ry="4.3" transform="rotate(-28 12 12)" stroke="currentColor" stroke-width="1.5"/><circle cx="17.5" cy="7.2" r="1.6" fill="currentColor"/></svg><h3>Plan flights</h3><p>Use trajectory previews and maneuver nodes to set a course for the solar system.</p></article>
             <article class="card"><svg class="card-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M8 5 4 8l4 3M16 5l4 3-4 3M14 4l-4 16" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><h3>Program controls</h3><p>Automate missions with visual blocks or write Python commands.</p></article>
           </div>
-          <div class="explore"><div><h2>From the first flight to distant worlds</h2><p>LaunchpadHorizon combines modular rocket building with playable flight physics, orbits, staging, docking and landing. Experiment freely in Sandbox mode, or follow the “First Flight” tutorial as you get started.</p></div><a class="button secondary" href="https://play.google.com/store/apps/details?id=com.jmbstudiosit.launchpadhorizon" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.3 2.8c-.2.3-.3.7-.3 1.2v16c0 .5.1.9.3 1.2l9-9.2-9-9.2Z" fill="#4285F4"/><path d="m15.4 15-3.1-3 3.1-3 5.2 3c.8.5.8 1.3 0 1.8l-5.2 3Z" fill="#34A853"/><path d="m3.3 2.8 12.1 6.2-3.1 3-9-9.2Z" fill="#EA4335"/><path d="m3.3 21.2 12.1-6.2-3.1-3-9 9.2Z" fill="#FBBC04"/></svg><span>View on Google Play</span></a></div>
+          <div class="explore"><div><h2>From the first flight to distant worlds</h2><p>LaunchpadHorizon combines modular rocket building with playable flight physics, orbits, staging, docking and landing. Experiment freely in Sandbox mode, or follow the “First Flight” tutorial as you get started.</p></div></div>
         </div>
       </section>
     </article>
   </main>
   <footer>
     <div class="wrap footer-inner">
-      <div><strong>LaunchpadHorizon</strong> · <span data-lang="de">Ein Projekt von JMB Studios IT</span><span data-lang="en" hidden>A project by JMB Studios IT</span></div>
+      <div class="footer-brand"><div><strong>LaunchpadHorizon</strong> · <span data-lang="de">Ein Projekt von JMB Studios IT</span><span data-lang="en" hidden>A project by JMB Studios IT</span></div><small data-lang="de">Google Play ist eine Marke von Google LLC.</small><small data-lang="en" hidden>Google Play is a trademark of Google LLC.</small></div>
       <nav class="footer-links" aria-label="Rechtliche Informationen"><a data-lang="de" href="privacy.html?lang=de">Datenschutzerklärung</a><a data-lang="en" href="privacy.html?lang=en" hidden>Privacy Policy</a></nav>
     </div>
   </footer>
@@ -194,3 +184,4 @@
   </script>
 </body>
 </html>
+
