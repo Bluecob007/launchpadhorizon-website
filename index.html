@@ -2,11 +2,20 @@
 <html lang="de">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#050a17">
+  <meta name="color-scheme" content="dark">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="LaunchpadHorizon">
+  <meta property="og:title" content="LaunchpadHorizon – Baue, starte, entdecke das All">
+  <meta property="og:description" content="Ein physikbasiertes 2D-Raumfahrtspiel für Android: Raketen bauen, Missionen planen, das Sonnensystem erkunden.">
+  <meta property="og:locale" content="de_DE">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta name="twitter:card" content="summary">
   <meta name="description" content="LaunchpadHorizon ist ein physikbasiertes 2D-Raumfahrtspiel. Baue Raketen, plane Missionen und erkunde das Sonnensystem.">
   <title>LaunchpadHorizon – Baue, starte, entdecke das All</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='13' fill='%23060c20'/%3E%3Cpath d='M0 47Q32 27 64 47V64H0Z' fill='%23132e5d'/%3E%3Cpath d='M0 47Q32 27 64 47' fill='none' stroke='%2356a8ff' stroke-width='2'/%3E%3Cpath d='M31 12 23 43l9-4 9 4-8-31Z' fill='%23f0f5ff'/%3E%3Cpath d='m29 43-3 15 7-14Z' fill='%23ff9a45'/%3E%3C/svg%3E">
+  <link rel="apple-touch-icon" href="assets/launchpadhorizon-icon.png">
   <style>
     :root {
       color-scheme: dark; --bg:#050a17; --text:#f0f5ff; --muted:#b7c5dc;
@@ -113,6 +122,25 @@
 .mars-scene{right:-74px}
 @media(max-width:760px){.mission-card{margin-right:56px}.earth-scene{right:-56px}.mars-scene{right:-61px}}
 @media(max-width:520px){.mission-card{margin-right:48px}.earth-scene{right:-48px}.mars-scene{right:-57px}}
+
+/* Handy & Touch: Tippflächen >=44px, Sprachschieber, Safe-Area, kein Überlauf der Kopfzeile. */
+.top{padding-top:env(safe-area-inset-top,0px)}
+.nav a{display:inline-flex;align-items:center;min-height:44px}
+.lang{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:0;padding:4px}
+.lang::before{content:"";position:absolute;top:4px;bottom:4px;left:4px;width:calc(50% - 4px);border-radius:999px;background:linear-gradient(180deg,#d3eeff,#a9dcff);box-shadow:inset 0 1px 0 rgba(255,255,255,.8),0 4px 14px -4px rgba(146,228,255,.6);transition:transform .35s cubic-bezier(.3,1.4,.5,1)}
+.lang[data-active="en"]::before{transform:translateX(100%)}
+.lang button{position:relative;min-width:44px;min-height:36px;transition:color .2s ease}
+.lang button[aria-pressed="true"]{background:transparent}
+@media(max-width:560px){.nav>a{display:none!important}}
+@media(prefers-reduced-motion:reduce){.lang::before{transition:none}}
+.wrap{width:min(1120px,calc(100% - 48px - env(safe-area-inset-left,0px) - env(safe-area-inset-right,0px)))}
+footer{padding-bottom:env(safe-area-inset-bottom,0px)}
+.footer-links a{display:inline-flex;align-items:center;min-height:44px}
+@media(max-width:470px){.wrap{width:calc(100% - 36px - env(safe-area-inset-left,0px) - env(safe-area-inset-right,0px))}}
+
+/* Liquid Glass: verlaufende Lichtkante auf den Glasflächen. */
+.hero::after,.card::after,.explore::after,.game-art::after,.button::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;pointer-events:none;background:linear-gradient(155deg,rgba(255,255,255,.5),rgba(255,255,255,.06) 30%,rgba(255,255,255,0) 58%,rgba(146,228,255,.32));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+.explore,.game-art,.button{position:relative}
   </style>
 </head>
 <body>
@@ -123,10 +151,10 @@
         <img src="assets/launchpadhorizon-icon.png" alt="">
         <span>Launchpad<em>Horizon</em></span>
       </a>
-      <nav class="nav" aria-label="Hauptnavigation">
+      <nav class="nav" aria-label="Hauptnavigation" data-aria-de="Hauptnavigation" data-aria-en="Main navigation">
         <a class="hide-small" href="#spiel" data-lang="de">Das Spiel</a><a class="hide-small" href="#game" data-lang="en" hidden>The game</a>
         <a href="#funktionen" data-lang="de">Möglichkeiten</a><a href="#features" data-lang="en" hidden>Features</a>
-        <div class="lang" role="group" aria-label="Sprache wählen / Choose language">
+        <div class="lang" role="group" aria-label="Sprache wählen / Choose language" data-active="de">
           <button type="button" data-set-lang="de" aria-pressed="true" lang="de">DE</button>
           <button type="button" data-set-lang="en" aria-pressed="false" lang="en">EN</button>
         </div>
@@ -190,7 +218,7 @@
   <footer>
     <div class="wrap footer-inner">
       <div class="footer-brand"><div><strong>LaunchpadHorizon</strong> · <span data-lang="de">Ein Projekt von JMB Studios IT</span><span data-lang="en" hidden>A project by JMB Studios IT</span></div><small data-lang="de">Google Play ist eine Marke von Google LLC.</small><small data-lang="en" hidden>Google Play is a trademark of Google LLC.</small></div>
-      <nav class="footer-links" aria-label="Rechtliche Informationen"><a data-lang="de" href="privacy.html?lang=de">Datenschutzerklärung</a><a data-lang="en" href="privacy.html?lang=en" hidden>Privacy Policy</a></nav>
+      <nav class="footer-links" aria-label="Rechtliche Informationen" data-aria-de="Rechtliche Informationen" data-aria-en="Legal information"><a data-lang="de" href="privacy.html?lang=de">Datenschutzerklärung</a><a data-lang="en" href="privacy.html?lang=en" hidden>Privacy Policy</a></nav>
     </div>
   </footer>
   <script>
@@ -202,7 +230,7 @@
         if(lang!=="de"&&lang!=="en")lang="de";
         blocks.forEach(function(el){el.hidden=el.getAttribute("data-lang")!==lang;});
         buttons.forEach(function(el){el.setAttribute("aria-pressed",el.getAttribute("data-set-lang")===lang?"true":"false");});
-        document.documentElement.lang=lang;document.title=titles[lang];
+        var sw=document.querySelector(".lang");if(sw)sw.setAttribute("data-active",lang);document.querySelectorAll("[data-aria-"+lang+"]").forEach(function(el){el.setAttribute("aria-label",el.getAttribute("data-aria-"+lang));});document.documentElement.lang=lang;document.title=titles[lang];
         document.querySelectorAll("[data-lang]").forEach(function(el){
           if(el.tagName==="A"&&el.hidden)el.setAttribute("tabindex","-1");else if(el.tagName==="A")el.removeAttribute("tabindex");
         });
