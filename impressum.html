@@ -106,9 +106,16 @@
       section.policy { padding: 19px 17px 17px; }
       section.policy h2 { font-size: 17px; gap: 9px; }
     }
+    /* Sternenhimmel: drei Ebenen, die langsamer scrollen als der Inhalt (Parallax) */
+    .starfield { position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; }
+    .stars { position: absolute; left: 0; right: 0; top: 0; background-repeat: repeat; will-change: transform; }
+    .stars-far { height: calc(100% + 512px); background-image: url("assets/stars-far.svg"); opacity: .7; }
+    .stars-mid { height: calc(100% + 768px); background-image: url("assets/stars-mid.svg"); opacity: .8; }
+    .stars-near { height: calc(100% + 1024px); background-image: url("assets/stars-near.svg"); }
     @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
     @media print {
       body { color: #111; background: #fff; font-size: 11pt; }
+      .starfield { display: none; }
       header.top, footer.site { position: static; color: #222; background: none; border-color: #bbb; }
       main { padding: 0; }
       article[data-lang] { padding: 0; border: 0; border-radius: 0; background: #fff; box-shadow: none; }
@@ -173,6 +180,7 @@ footer.site{font-size:13px}
   </noscript>
 </head>
 <body>
+  <div class="starfield" aria-hidden="true"><div class="stars stars-far" data-speed=".05" data-tile="512"></div><div class="stars stars-mid" data-speed=".12" data-tile="768"></div><div class="stars stars-near" data-speed=".24" data-tile="1024"></div></div>
   <a class="skip-link" href="#content">Zum Inhalt springen / Skip to content</a>
 
   <header class="top">
@@ -344,6 +352,28 @@ footer.site{font-size:13px}
           window.scrollTo(0, 0);
         });
       }
+
+      // Sternenhimmel: Ebenen beim Scrollen langsamer verschieben (gedrosselt per requestAnimationFrame)
+      var starLayers = document.querySelectorAll(".stars");
+      var calmStars = window.matchMedia("(prefers-reduced-motion: reduce)");
+      var starsQueued = false;
+      function updateStars() {
+        starsQueued = false;
+        var y = calmStars.matches ? 0 : (window.scrollY || 0);
+        for (var s = 0; s < starLayers.length; s++) {
+          var layer = starLayers[s];
+          var offset = (y * layer.getAttribute("data-speed")) % layer.getAttribute("data-tile");
+          layer.style.transform = "translate3d(0," + (-offset).toFixed(1) + "px,0)";
+        }
+      }
+      function queueStars() {
+        if (starsQueued) return;
+        starsQueued = true;
+        window.requestAnimationFrame(updateStars);
+      }
+      window.addEventListener("scroll", queueStars, { passive: true });
+      window.addEventListener("resize", queueStars);
+      updateStars();
 
       setLang(initialLang(), false);
     })();
