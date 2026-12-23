@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>LaunchpadHorizon – Seite nicht gefunden</title>
+  <meta name="robots" content="noindex">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#050a17">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='13' fill='%23060c20'/%3E%3Cpath d='M0 47Q32 27 64 47V64H0Z' fill='%23132e5d'/%3E%3Cpath d='M0 47Q32 27 64 47' fill='none' stroke='%2356a8ff' stroke-width='2'/%3E%3Cpath d='M31 12 23 43l9-4 9 4-8-31Z' fill='%23f0f5ff'/%3E%3Cpath d='m29 43-3 15 7-14Z' fill='%23ff9a45'/%3E%3C/svg%3E">
+  <!-- Alle Pfade beginnen mit /launchpadhorizon-website/, weil GitHub Pages diese Seite auch für tiefere, falsche Pfade ausliefert. -->
+  <style>
+    :root { color-scheme: dark; --text: #f0f5ff; --muted: #b7c5dc; --cyan: #92e4ff; --blue: #68b5ff; --font: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; }
+    * { box-sizing: border-box; }
+    html, body { height: 100%; }
+    body { margin: 0; display: grid; place-items: center; min-height: 100vh; padding: max(24px, env(safe-area-inset-top)) max(18px, env(safe-area-inset-right)) max(24px, env(safe-area-inset-bottom)) max(18px, env(safe-area-inset-left)); color: var(--text); font: 16px/1.65 var(--font); -webkit-font-smoothing: antialiased; background: linear-gradient(180deg, #070d1d, #050a17 66%, #071021); }
+    .starfield { position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; }
+    .stars { position: absolute; inset: 0; background-repeat: repeat; }
+    .stars-galaxy { background: url("/launchpadhorizon-website/assets/milky-way.webp") center / cover no-repeat; opacity: .78; }
+    .stars-mid { background-image: url("/launchpadhorizon-website/assets/stars-mid.svg"); opacity: .8; }
+    .stars-near { background-image: url("/launchpadhorizon-website/assets/stars-near.svg"); }
+    .shooting-star { position: absolute; top: 16%; left: 70%; width: 150px; height: 2px; border-radius: 2px; opacity: 0; background: linear-gradient(90deg, rgba(236, 246, 255, .95), rgba(186, 222, 255, .35) 35%, rgba(186, 222, 255, 0)); transform-origin: 0 50%; animation: shoot 9s linear 1.5s infinite; }
+    @keyframes shoot { 0% { opacity: 0; transform: rotate(-24deg) translateX(0); } 2% { opacity: 1; } 11% { opacity: 0; transform: rotate(-24deg) translateX(-520px); } 100% { opacity: 0; transform: rotate(-24deg) translateX(-520px); } }
+
+    .card { position: relative; width: min(100%, 520px); padding: 40px 36px 36px; text-align: center; border: 1px solid rgba(204, 225, 255, .16); border-radius: 28px; background: linear-gradient(140deg, rgba(18, 33, 58, .62), rgba(8, 15, 30, .4) 62%, rgba(11, 24, 45, .54)); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .12), 0 26px 80px rgba(0, 0, 0, .3); backdrop-filter: blur(20px) saturate(130%); -webkit-backdrop-filter: blur(20px) saturate(130%); }
+    .card::after { content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1px; pointer-events: none; background: linear-gradient(155deg, rgba(255, 255, 255, .5), rgba(255, 255, 255, .06) 30%, rgba(255, 255, 255, 0) 58%, rgba(146, 228, 255, .32)); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); }
+    @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { .card { background: rgba(12, 22, 40, .95); } }
+    .drift { display: block; width: 104px; height: 104px; margin: 0 auto 22px; border-radius: 26px; box-shadow: 0 0 0 1px rgba(204, 225, 255, .2), 0 18px 46px rgba(0, 0, 0, .4); animation: drift 7s ease-in-out infinite; }
+    @keyframes drift { 0%, 100% { transform: translateY(0) rotate(-8deg); } 50% { transform: translateY(-10px) rotate(6deg); } }
+    .eyebrow { margin: 0 0 6px; color: var(--cyan); font-size: 12px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; }
+    h1 { margin: 0 0 12px; font-size: clamp(30px, 7vw, 42px); line-height: 1.1; letter-spacing: -.02em; }
+    p { margin: 0 0 26px; color: var(--muted); }
+    .button { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 48px; padding: 0 24px; border: 1px solid rgba(214, 232, 255, .28); border-radius: 999px; color: #06101f; font-weight: 700; text-decoration: none; background: linear-gradient(180deg, #d3eeff, #a9dcff); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .7), 0 10px 26px rgba(104, 181, 255, .28); }
+    .button:focus-visible { outline: 2px solid var(--cyan); outline-offset: 3px; }
+    @media (prefers-reduced-motion: reduce) { .shooting-star { display: none; } .drift { animation: none; transform: rotate(-8deg); } }
+    @media (max-width: 470px) { .card { padding: 32px 22px 28px; border-radius: 24px; } .drift { width: 88px; height: 88px; } }
+  </style>
+</head>
+<body>
+  <div class="starfield" aria-hidden="true"><div class="stars stars-galaxy"></div><div class="stars stars-mid"></div><div class="stars stars-near"></div><i class="shooting-star"></i></div>
+  <main class="card">
+    <img class="drift" src="/launchpadhorizon-website/assets/launchpadhorizon-icon.png" width="104" height="104" alt="">
+    <div data-lang="de">
+      <p class="eyebrow">Fehler 404</p>
+      <h1>Kurs verloren</h1>
+      <p>Diese Seite gibt es nicht. Vielleicht ist sie in eine andere Umlaufbahn abgedriftet.</p>
+      <a class="button" href="/launchpadhorizon-website/">Zurück zur Startseite</a>
+    </div>
+    <div data-lang="en" lang="en" hidden>
+      <p class="eyebrow">Error 404</p>
+      <h1>Off course</h1>
+      <p>This page doesn’t exist. Maybe it drifted into another orbit.</p>
+      <a class="button" href="/launchpadhorizon-website/index.html?lang=en">Back to the home page</a>
+    </div>
+  </main>
+  <script>
+    // Sprache wie auf den anderen Seiten: ?lang=, sonst Browsersprache. Nichts wird gespeichert.
+    (function () {
+      var param = new URLSearchParams(window.location.search).get("lang");
+      var lang = param === "en" || param === "de" ? param : (/^de/i.test(navigator.language || "") ? "de" : "en");
+      if (lang !== "en") return;
+      var blocks = document.querySelectorAll("[data-lang]");
+      for (var i = 0; i < blocks.length; i++) {
+        blocks[i].hidden = blocks[i].getAttribute("data-lang") !== "en";
+      }
+      document.documentElement.lang = "en";
+      document.title = "LaunchpadHorizon – Page not found";
+    })();
+  </script>
+</body>
+</html>

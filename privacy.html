@@ -10,6 +10,19 @@
   <meta name="theme-color" content="#050a17">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='13' fill='%23060c20'/%3E%3Cpath d='M0 47Q32 27 64 47V64H0Z' fill='%23132e5d'/%3E%3Cpath d='M0 47Q32 27 64 47' fill='none' stroke='%2356a8ff' stroke-width='2'/%3E%3Cpath d='M31 12 23 43l9-4 9 4-8-31Z' fill='%23f0f5ff'/%3E%3Cpath d='m29 43-3 15 7-14Z' fill='%23ff9a45'/%3E%3C/svg%3E">
   <link rel="apple-touch-icon" href="assets/launchpadhorizon-icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="LaunchpadHorizon">
+  <meta property="og:title" content="LaunchpadHorizon – Datenschutzerklärung">
+  <meta property="og:description" content="Datenschutzerklärung / Privacy Policy für die Android-App LaunchpadHorizon von JMB Studios IT.">
+  <meta property="og:url" content="https://bluecob007.github.io/launchpadhorizon-website/privacy.html">
+  <meta property="og:image" content="https://bluecob007.github.io/launchpadhorizon-website/assets/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://bluecob007.github.io/launchpadhorizon-website/privacy.html">
+  <link rel="alternate" hreflang="de" href="https://bluecob007.github.io/launchpadhorizon-website/privacy.html">
+  <link rel="alternate" hreflang="en" href="https://bluecob007.github.io/launchpadhorizon-website/privacy.html?lang=en">
+  <link rel="alternate" hreflang="x-default" href="https://bluecob007.github.io/launchpadhorizon-website/privacy.html">
   <style>
     :root {
       --bg: #070d1d;
@@ -112,6 +125,12 @@
     .stars-galaxy { height: calc(100% + 240px); background: url("assets/milky-way.webp") center / cover no-repeat; opacity: .78; }
     .stars-mid { height: calc(100% + 768px); background-image: url("assets/stars-mid.svg"); opacity: .8; }
     .stars-near { height: calc(100% + 1024px); background-image: url("assets/stars-near.svg"); }
+    /* Sternschnuppe und funkelnde Sterne */
+    .shooting-star { position: absolute; top: 14%; left: 68%; width: 150px; height: 2px; border-radius: 2px; opacity: 0; background: linear-gradient(90deg, rgba(236, 246, 255, .95), rgba(186, 222, 255, .35) 35%, rgba(186, 222, 255, 0)); transform-origin: 0 50%; animation: shoot 17s linear 5s infinite; }
+    @keyframes shoot { 0% { opacity: 0; transform: rotate(-24deg) translateX(0); } 1% { opacity: 1; } 6% { opacity: 0; transform: rotate(-24deg) translateX(-520px); } 100% { opacity: 0; transform: rotate(-24deg) translateX(-520px); } }
+    .twinkle { position: absolute; width: 3px; height: 3px; margin: -1.5px 0 0 -1.5px; border-radius: 50%; background: #f4f8ff; box-shadow: 0 0 6px 1px rgba(196, 224, 255, .55); opacity: .25; animation: twinkle 4.8s ease-in-out infinite; }
+    @keyframes twinkle { 0%, 100% { opacity: .18; transform: scale(.7); } 50% { opacity: 1; transform: scale(1.15); } }
+    @media (prefers-reduced-motion: reduce) { .shooting-star { display: none; } .twinkle { animation: none; opacity: .6; } }
     @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
     @media print {
       body { color: #111; background: #fff; font-size: 11pt; }
@@ -180,7 +199,7 @@ footer.site{font-size:13px}
   </noscript>
 </head>
 <body>
-  <div class="starfield" aria-hidden="true"><div class="stars stars-galaxy" data-speed=".03" data-max="240"></div><div class="stars stars-mid" data-speed=".12" data-tile="768"></div><div class="stars stars-near" data-speed=".24" data-tile="1024"></div></div>
+  <div class="starfield" aria-hidden="true"><div class="stars stars-galaxy" data-speed=".03" data-max="240"></div><div class="stars stars-mid" data-speed=".12" data-tile="768"></div><div class="stars stars-near" data-speed=".24" data-tile="1024"></div><i class="shooting-star"></i></div>
   <a class="skip-link" href="#content">Zum Inhalt springen / Skip to content</a>
 
   <header class="top">
@@ -543,6 +562,35 @@ footer.site{font-size:13px}
       window.addEventListener("scroll", queueStars, { passive: true });
       window.addEventListener("resize", queueStars);
       updateStars();
+
+      // Funkelnde Sterne in der vorderen Ebene; je Kachel (1024px) wiederholt, damit der Übergang nahtlos bleibt
+      var nearLayer = document.querySelector(".stars-near");
+      if (nearLayer) {
+        for (var t = 0; t < 16; t++) {
+          var tx = (Math.random() * 100).toFixed(2) + "%";
+          var ty = Math.random() * 1024;
+          var delay = (-Math.random() * 4.8).toFixed(2) + "s";
+          var duration = (3.6 + Math.random() * 3).toFixed(2) + "s";
+          for (var k = 0; k < 4; k++) {
+            var dot = document.createElement("i");
+            dot.className = "twinkle";
+            dot.style.left = tx;
+            dot.style.top = (ty + k * 1024).toFixed(1) + "px";
+            dot.style.animationDelay = delay;
+            dot.style.animationDuration = duration;
+            nearLayer.appendChild(dot);
+          }
+        }
+      }
+
+      // Sternschnuppe: nach jedem Durchlauf an einer neuen Stelle
+      var shootingStar = document.querySelector(".shooting-star");
+      if (shootingStar) {
+        shootingStar.addEventListener("animationiteration", function () {
+          shootingStar.style.top = (4 + Math.random() * 38).toFixed(1) + "%";
+          shootingStar.style.left = (40 + Math.random() * 55).toFixed(1) + "%";
+        });
+      }
 
       setLang(initialLang(), false);
     })();
