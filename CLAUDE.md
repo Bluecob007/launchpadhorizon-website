@@ -9,7 +9,7 @@ A static marketing site (three pages) for **LaunchpadHorizon**, an offline Andro
 - `index.html`: landing page (hero, scroll-driven "mission route" feature cards, Google Play badge)
 - `privacy.html`: privacy policy for the app, which the Play Store listing links to
 - `impressum.html`: legal notice (§ 5 DDG). It was generated from `privacy.html`'s head, header, footer and script, so keep header and footer changes in sync across all three pages. The postal address is intentionally omitted for now, at the owner's request.
-- `assets/`: app icon (also used as hero artwork), DE/EN Google Play badges and `earth-coastline.svg`. `screenshot-*.webp` (1200×750) are real in-game scenes for the "Inside the game" gallery on `index.html`, captured from the Windows build with the German UI
+- `assets/`: app icon (also used as hero artwork), DE/EN Google Play badges and `earth-coastline.svg`. `screenshot-*.webp` (1200×750) are real in-game scenes for the "Inside the game" gallery on `index.html`, captured from the Windows build with the German UI. The background sky on all three pages is a fixed `.starfield` with parallax layers: `milky-way.webp` (a procedurally generated Milky Way, not a photo; it moves at most 240px) and the tiled `stars-mid.svg`/`stars-near.svg`, moved by each page's scroll script
 
 There is no build step, package manager, linter or test suite. Each page is a single file with inline `<style>` and `<script>`; images come only from `assets/`. Keep it that way, with no frameworks, CDNs, web fonts or third-party scripts. The privacy policy states that the site sets no cookies and uses no tracking, so adding any of these would make it false.
 
