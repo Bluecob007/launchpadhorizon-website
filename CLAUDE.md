@@ -4,11 +4,12 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What this is
 
-A static, two-page marketing site for **LaunchpadHorizon**, an offline Android 2D space game by JMB Studios IT (Google Play id `com.jmbstudiosit.launchpadhorizon`). The site is hosted on GitHub Pages, and the privacy policy's "Hosting" section says so.
+A static marketing site (three pages) for **LaunchpadHorizon**, an offline Android 2D space game by JMB Studios IT (Google Play id `com.jmbstudiosit.launchpadhorizon`). The site is hosted on GitHub Pages, and the privacy policy's "Hosting" section says so.
 
 - `index.html`: landing page (hero, scroll-driven "mission route" feature cards, Google Play badge)
 - `privacy.html`: privacy policy for the app, which the Play Store listing links to
-- `assets/`: app icon (also used as hero artwork), DE/EN Google Play badges and `earth-coastline.svg`
+- `impressum.html`: legal notice (§ 5 DDG). It was generated from `privacy.html`'s head, header, footer and script, so keep header and footer changes in sync across all three pages. The postal address is intentionally omitted for now, at the owner's request.
+- `assets/`: app icon (also used as hero artwork), DE/EN Google Play badges and `earth-coastline.svg`. `screenshot-*.webp` (1200×750) are real in-game scenes for the "Inside the game" gallery on `index.html`, captured from the Windows build with the German UI
 
 There is no build step, package manager, linter or test suite. Each page is a single file with inline `<style>` and `<script>`; images come only from `assets/`. Keep it that way, with no frameworks, CDNs, web fonts or third-party scripts. The privacy policy states that the site sets no cookies and uses no tracking, so adding any of these would make it false.
 
@@ -33,7 +34,8 @@ Both pages use frosted-glass surfaces: translucent gradients, `backdrop-filter: 
 
 - **Fallbacks**: each page has an `@supports not (backdrop-filter…)` block with opaque fills. Extend it when you add a new glass surface.
 - **Light edge**: in `index.html`, `.hero`, `.card`, `.explore`, `.game-art` and `.button` get a gradient light edge via `::after` (a mask trick). `::before` is already taken on several of these: `.hero::before` is a glow and `.mission-card::before` is the route dot.
-- **Mission route**: the script in `index.html` draws an SVG flight path (`.flight-svg`) from the Earth card to the Mars card on scroll and resize, measuring the cards' positions. If you change card layout, margins or the `.earth-scene`/`.mars-scene` offsets, check that the rocket path still lines up at all three breakpoints (760px, 520px, desktop).
+- **Mission route**: the script in `index.html` draws an SVG flight path (`.flight-svg`) from the Earth card to the Mars card on scroll and resize, measuring the cards' positions. If you change card layout, margins or the `.earth-scene`/`.mars-scene` offsets, check that the rocket path still lines up at all three breakpoints (760px, 520px, desktop). Above 520px, `.mission-route` has a 70px top margin so the path runs in the gap below the section heading instead of crossing its text. Scroll updates are throttled with `requestAnimationFrame`.
+- **Headings in `privacy.html`**: the page title is the `h1` in `.intro`, sections are `h2`, and the header brand is a plain `p`. Keep exactly one visible `h1` per language.
 - **Language switch**: `.lang` (both pages) slides its pill via `data-active="de|en"`, which each page's `setLang` sets.
 - **Bilingual `aria-label`s** in `index.html` come from `data-aria-de` / `data-aria-en`.
 - **Mobile**: below 560px the header's text nav links are hidden so the brand and language switch fit. Widths and the header and footer respect `env(safe-area-inset-*)` (`viewport-fit=cover`). Keep touch targets ≥44px, and check for horizontal overflow at 375px.

@@ -7,8 +7,9 @@
   <meta name="description" content="Datenschutzerklärung / Privacy Policy für die Android-App LaunchpadHorizon von JMB Studios IT.">
   <meta name="robots" content="index, follow">
   <meta name="color-scheme" content="dark">
-  <meta name="theme-color" content="#0a1020">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230a1020'/%3E%3Cpath d='M16 4c4 3 6 8 6 13l-2.5 4h-7L10 17c0-5 2-10 6-13z' fill='%23e6edf7'/%3E%3Ccircle cx='16' cy='13' r='2.2' fill='%2338d6f0'/%3E%3Cpath d='M13 22h6l-3 6z' fill='%23ff9f43'/%3E%3C/svg%3E">
+  <meta name="theme-color" content="#050a17">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='13' fill='%23060c20'/%3E%3Cpath d='M0 47Q32 27 64 47V64H0Z' fill='%23132e5d'/%3E%3Cpath d='M0 47Q32 27 64 47' fill='none' stroke='%2356a8ff' stroke-width='2'/%3E%3Cpath d='M31 12 23 43l9-4 9 4-8-31Z' fill='%23f0f5ff'/%3E%3Cpath d='m29 43-3 15 7-14Z' fill='%23ff9a45'/%3E%3C/svg%3E">
+  <link rel="apple-touch-icon" href="assets/launchpadhorizon-icon.png">
   <style>
     :root {
       --bg: #070d1d;
@@ -57,7 +58,7 @@
     .lang-switch button[aria-pressed="true"] { color: #071629; background: #b9e3ff; }
     main { padding: 38px 0 68px; }
     article[data-lang] { padding: 38px clamp(22px, 5vw, 58px) 48px; border: 1px solid var(--line); border-radius: 28px; background: linear-gradient(145deg, rgba(17,32,55,.62), rgba(8,16,31,.7)); box-shadow: inset 0 1px 0 rgba(255,255,255,.1), 0 26px 90px rgba(0,0,0,.24); backdrop-filter: blur(22px) saturate(130%); -webkit-backdrop-filter: blur(22px) saturate(130%); }
-    .intro h2 { max-width: 760px; margin: 0 0 18px; font-size: clamp(30px, 5vw, 46px); line-height: 1.12; letter-spacing: -.045em; font-weight: 630; }
+    .intro h1 { max-width: 760px; margin: 0 0 18px; font-size: clamp(30px, 5vw, 46px); line-height: 1.12; letter-spacing: -.045em; font-weight: 630; }
     .meta { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 22px; padding: 0; list-style: none; color: var(--muted); font-size: 12px; }
     .meta li { padding: 6px 11px; border: 1px solid var(--line); border-radius: 999px; background: rgba(255,255,255,.035); }
     .meta strong { color: var(--text); font-weight: 600; }
@@ -66,15 +67,15 @@
     .summary p { margin: 0; color: #d8e6f8; }
     .summary strong { color: var(--cyan); }
     nav.toc { margin: 0 0 26px; padding: 20px 22px; border: 1px solid var(--line); border-radius: 20px; background: rgba(255,255,255,.035); box-shadow: inset 0 1px 0 rgba(255,255,255,.07); }
-    nav.toc h3 { margin: 0 0 11px; color: var(--muted); font-size: 10px; text-transform: uppercase; letter-spacing: .15em; }
+    nav.toc h2 { margin: 0 0 11px; color: var(--muted); font-size: 10px; text-transform: uppercase; letter-spacing: .15em; }
     nav.toc ol { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 4px 24px; margin: 0; padding-left: 1.3rem; }
     nav.toc li { padding: 2px 0; color: var(--blue); font-size: 13px; }
     nav.toc a { color: #d3deef; text-decoration: none; }
     nav.toc a:hover { color: var(--cyan); text-decoration: underline; }
     section.policy { scroll-margin-top: 94px; margin-top: 14px; padding: 23px 25px 20px; border: 1px solid rgba(204,225,255,.11); border-radius: 18px; background: linear-gradient(135deg, rgba(255,255,255,.045), rgba(255,255,255,.018)); box-shadow: inset 0 1px 0 rgba(255,255,255,.055); }
-    section.policy h3 { display: flex; align-items: baseline; gap: 12px; margin: 0 0 12px; font-size: 19px; line-height: 1.35; letter-spacing: -.02em; }
-    section.policy h3 .num { color: var(--cyan); font: 600 11px/1 var(--font); letter-spacing: .08em; flex: 0 0 auto; }
-    section.policy h4 { margin: 20px 0 6px; color: var(--text); font-size: 16px; }
+    section.policy h2 { display: flex; align-items: baseline; gap: 12px; margin: 0 0 12px; font-size: 19px; line-height: 1.35; letter-spacing: -.02em; }
+    section.policy h2 .num { color: var(--cyan); font: 600 11px/1 var(--font); letter-spacing: .08em; flex: 0 0 auto; }
+    section.policy h3 { margin: 20px 0 6px; color: var(--text); font-size: 16px; }
     section.policy p { margin: 0 0 12px; color: #c4d0e2; }
     section.policy p:last-child { margin-bottom: 0; }
     section.policy ul { margin: 0 0 14px; padding-left: 1.25rem; color: #c4d0e2; }
@@ -98,12 +99,12 @@
       .lang-switch { grid-column: 2; grid-row: 1; }
       main { padding: 22px 0 42px; }
       article[data-lang] { padding: 29px 18px 26px; border-radius: 22px; }
-      .intro h2 { font-size: clamp(29px, 8vw, 38px); }
+      .intro h1 { font-size: clamp(29px, 8vw, 38px); }
       .summary { padding: 18px 18px 18px 20px; }
       nav.toc { padding: 17px; }
       nav.toc ol { grid-template-columns: 1fr; gap: 2px; }
       section.policy { padding: 19px 17px 17px; }
-      section.policy h3 { font-size: 17px; gap: 9px; }
+      section.policy h2 { font-size: 17px; gap: 9px; }
     }
     @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
     @media print {
@@ -112,7 +113,7 @@
       main { padding: 0; }
       article[data-lang] { padding: 0; border: 0; border-radius: 0; background: #fff; box-shadow: none; }
       .lang-switch, .skip-link, nav.toc { display: none !important; }
-      .intro h2, section.policy h3, section.policy h4, section.policy strong { color: #111; }
+      .intro h1, section.policy h2, section.policy h3, section.policy strong { color: #111; }
       .meta, section.policy p, section.policy ul, address, .summary p { color: #222 !important; }
       .summary, section.policy, address { border: 1px solid #bbb; background: #fff; box-shadow: none; }
       a { color: #111; }
@@ -155,6 +156,15 @@ footer.site{padding-bottom:env(safe-area-inset-bottom,0px)}
 .nav a:hover{color:#92e4ff}
 .lang button{color:#b7c5dc}
 
+/* Lesbarkeit: Mindestschriftgrößen. */
+.meta{font-size:13px}
+nav.toc h2{font-size:11px}
+section.policy h2 .num{font-size:12px}
+footer.site{font-size:13px}
+.lang button{font-size:12px}
+.legal-links{display:flex;gap:4px 18px;flex-wrap:wrap}
+.legal-links a{display:inline-flex;align-items:center;min-height:44px;color:#d3deef;text-decoration:none}
+.legal-links a:hover{color:var(--cyan)}
   </style>
   <noscript>
     <style>
@@ -169,7 +179,7 @@ footer.site{padding-bottom:env(safe-area-inset-bottom,0px)}
     <div class="top-inner">
       <a class="brand" href="index.html" aria-label="LaunchpadHorizon">
         <img src="assets/launchpadhorizon-icon.png" alt="" width="38" height="38">
-        <h1 class="brand-label">Launchpad<em>Horizon</em></h1>
+        <p class="brand-label">Launchpad<em>Horizon</em></p>
       </a>
       <nav class="nav" aria-label="Projekt-Navigation / Project navigation">
         <a class="hide-small" href="index.html#spiel" data-lang="de">Das Spiel</a>
@@ -192,7 +202,7 @@ footer.site{padding-bottom:env(safe-area-inset-bottom,0px)}
            ===================================================== -->
       <article data-lang="de" lang="de">
         <div class="intro">
-          <h2>Datenschutzerklärung für die App „LaunchpadHorizon“</h2>
+          <h1>Datenschutzerklärung für die App „LaunchpadHorizon“</h1>
           <ul class="meta">
             <li>Entwickler: <strong>JMB Studios IT</strong></li>
             <li>Plattform: <strong>Android</strong></li>
@@ -205,7 +215,7 @@ footer.site{padding-bottom:env(safe-area-inset-bottom,0px)}
         </div>
 
         <nav class="toc" aria-label="Inhaltsverzeichnis">
-          <h3>Inhalt</h3>
+          <h2>Inhalt</h2>
           <ol>
             <li><a href="#de-verantwortlicher">Verantwortlicher</a></li>
             <li><a href="#de-keine-daten">Keine Datenerhebung durch die App</a></li>
@@ -219,7 +229,7 @@ footer.site{padding-bottom:env(safe-area-inset-bottom,0px)}
         </nav>
 
         <section class="policy" id="de-verantwortlicher">
-          <h3><span class="num">01</span>Verantwortlicher</h3>
+          <h2><span class="num">01</span>Verantwortlicher</h2>
           <p>Verantwortlich für die Datenverarbeitung im Sinne der Datenschutz-Grundverordnung (DSGVO) ist:</p>
           <address>
             <span class="ph">Johannes Schäfer - JMB Studios IT</span><br>
@@ -228,7 +238,7 @@ footer.site{padding-bottom:env(safe-area-inset-bottom,0px)}
         </section>
 
         <section class="policy" id="de-keine-daten">
-          <h3><span class="num">02</span>Keine Datenerhebung durch die App</h3>
+          <h2><span class="num">02</span>Keine Datenerhebung durch die App</h2>
           <p>LaunchpadHorizon ist als reine Offline-App konzipiert. Für das Spielen ist keine Internetverbindung, keine Registrierung und kein Benutzerkonto erforderlich.</p>
           <ul>
             <li>Die App <strong>erhebt, speichert oder übermittelt keinerlei personenbezogene Daten</strong> an uns als Entwickler oder an Dritte.</li>
@@ -240,7 +250,7 @@ footer.site{padding-bottom:env(safe-area-inset-bottom,0px)}
         </section>
 
         <section class="policy" id="de-lokal">
-          <h3><span class="num">03</span>Lokale Speicherung auf Ihrem Gerät</h3>
+          <h2><span class="num">03</span>Lokale Speicherung auf Ihrem Gerät</h2>
           <p>Damit Sie Ihren Fortschritt nicht verlieren, speichert die App folgende Inhalte <strong>ausschließlich lokal im internen Speicher Ihres Endgeräts</strong>:</p>
           <ul>
             <li>Spielstände und Spielfortschritt,</li>
@@ -252,7 +262,7 @@ footer.site{padding-bottom:env(safe-area-inset-bottom,0px)}
         </section>
 
         <section class="policy" id="de-google">
-          <h3><span class="num">04</span>Google Play Store und Android-Systemdienste</h3>
+          <h2><span class="num">04</span>Google Play Store und Android-Systemdienste</h2>
           <p>Die App wird über den Google Play Store bereitgestellt. Beim Herunterladen, Installieren und Aktualisieren verarbeitet Google (Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irland) Daten wie Ihr Google-Konto und Geräteinformationen in eigener Verantwortung. Hierauf haben wir keinen Einfluss. Näheres finden Sie in der <a href="https://policies.google.com/privacy?hl=de" rel="noopener noreferrer" target="_blank">Datenschutzerklärung von Google</a>.</p>
           <p>Unabhängig von unserer App bietet Android Systemfunktionen an, die Sie selbst in Ihren Geräteeinstellungen steuern, zum Beispiel:</p>
           <ul>
@@ -262,7 +272,7 @@ footer.site{padding-bottom:env(safe-area-inset-bottom,0px)}
         </section>
 
         <section class="policy" id="de-hosting">
-          <h3><span class="num">05</span>Hosting dieser Webseite</h3>
+          <h2><span class="num">05</span>Hosting dieser Webseite</h2>
           <p>Diese Datenschutzerklärung wird über <strong>GitHub Pages</strong> bereitgestellt. Anbieter ist die GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, USA.</p>
           <p>Beim Aufruf dieser Seite werden technisch bedingt automatisch Informationen in sogenannten Server-Logfiles durch den Hosting-Anbieter verarbeitet. Dazu können insbesondere gehören:</p>
           <ul>
@@ -278,12 +288,12 @@ footer.site{padding-bottom:env(safe-area-inset-bottom,0px)}
         </section>
 
         <section class="policy" id="de-kinder">
-          <h3><span class="num">06</span>Kinder</h3>
+          <h2><span class="num">06</span>Kinder</h2>
           <p>Da die App keine personenbezogenen Daten erhebt, werden auch von Kindern und Jugendlichen keine personenbezogenen Daten über die App verarbeitet.</p>
         </section>
 
         <section class="policy" id="de-rechte">
-          <h3><span class="num">07</span>Ihre Rechte als betroffene Person</h3>
+          <h2><span class="num">07</span>Ihre Rechte als betroffene Person</h2>
           <p>Soweit wir personenbezogene Daten von Ihnen verarbeiten (etwa wenn Sie uns per E-Mail kontaktieren), stehen Ihnen nach der DSGVO folgende Rechte zu:</p>
           <ul>
             <li><strong>Auskunft</strong> über die zu Ihrer Person gespeicherten Daten (Art.&nbsp;15 DSGVO),</li>
@@ -300,7 +310,7 @@ footer.site{padding-bottom:env(safe-area-inset-bottom,0px)}
         </section>
 
         <section class="policy" id="de-aenderungen">
-          <h3><span class="num">08</span>Änderungen dieser Datenschutzerklärung</h3>
+          <h2><span class="num">08</span>Änderungen dieser Datenschutzerklärung</h2>
           <p>Wir passen diese Datenschutzerklärung an, wenn sich die App, ihre Funktionen oder die rechtlichen Anforderungen ändern. Es gilt die jeweils auf dieser Seite veröffentlichte Fassung.</p>
           <p class="muted">Stand: Dezember 2026</p>
         </section>
@@ -311,7 +321,7 @@ footer.site{padding-bottom:env(safe-area-inset-bottom,0px)}
            ===================================================== -->
       <article data-lang="en" lang="en" hidden>
         <div class="intro">
-          <h2>Privacy Policy for the App “LaunchpadHorizon”</h2>
+          <h1>Privacy Policy for the App “LaunchpadHorizon”</h1>
           <ul class="meta">
             <li>Developer: <strong>JMB Studios IT</strong></li>
             <li>Platform: <strong>Android</strong></li>
@@ -324,7 +334,7 @@ footer.site{padding-bottom:env(safe-area-inset-bottom,0px)}
         </div>
 
         <nav class="toc" aria-label="Table of contents">
-          <h3>Contents</h3>
+          <h2>Contents</h2>
           <ol>
             <li><a href="#en-controller">Data controller</a></li>
             <li><a href="#en-no-data">No data collection by the app</a></li>
@@ -338,7 +348,7 @@ footer.site{padding-bottom:env(safe-area-inset-bottom,0px)}
         </nav>
 
         <section class="policy" id="en-controller">
-          <h3><span class="num">01</span>Data controller</h3>
+          <h2><span class="num">01</span>Data controller</h2>
           <p>The controller responsible for data processing within the meaning of the General Data Protection Regulation (GDPR) is:</p>
           <address>
             <span class="ph">Johannes Schäfer - JMB Studios IT</span><br>
@@ -347,7 +357,7 @@ footer.site{padding-bottom:env(safe-area-inset-bottom,0px)}
         </section>
 
         <section class="policy" id="en-no-data">
-          <h3><span class="num">02</span>No data collection by the app</h3>
+          <h2><span class="num">02</span>No data collection by the app</h2>
           <p>LaunchpadHorizon is designed as a fully offline app. Playing requires no internet connection, no registration and no user account.</p>
           <ul>
             <li>The app <strong>does not collect, store or transmit any personal data</strong> to us as the developer or to any third party.</li>
@@ -359,7 +369,7 @@ footer.site{padding-bottom:env(safe-area-inset-bottom,0px)}
         </section>
 
         <section class="policy" id="en-local">
-          <h3><span class="num">03</span>Local storage on your device</h3>
+          <h2><span class="num">03</span>Local storage on your device</h2>
           <p>So that you do not lose your progress, the app stores the following content <strong>exclusively locally in the internal storage of your device</strong>:</p>
           <ul>
             <li>save games and game progress,</li>
@@ -371,7 +381,7 @@ footer.site{padding-bottom:env(safe-area-inset-bottom,0px)}
         </section>
 
         <section class="policy" id="en-google">
-          <h3><span class="num">04</span>Google Play Store and Android system services</h3>
+          <h2><span class="num">04</span>Google Play Store and Android system services</h2>
           <p>The app is distributed via the Google Play Store. When you download, install and update the app, Google (Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Ireland) processes data such as your Google account and device information under its own responsibility. We have no influence on this. For details, please see <a href="https://policies.google.com/privacy?hl=en" rel="noopener noreferrer" target="_blank">Google's Privacy Policy</a>.</p>
           <p>Independently of our app, Android offers system features that you control yourself in your device settings, for example:</p>
           <ul>
@@ -381,7 +391,7 @@ footer.site{padding-bottom:env(safe-area-inset-bottom,0px)}
         </section>
 
         <section class="policy" id="en-hosting">
-          <h3><span class="num">05</span>Hosting of this website</h3>
+          <h2><span class="num">05</span>Hosting of this website</h2>
           <p>This privacy policy is provided via <strong>GitHub Pages</strong>. The provider is GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, USA.</p>
           <p>When you access this page, the hosting provider automatically processes information in so-called server log files for technical reasons. This may include in particular:</p>
           <ul>
@@ -397,12 +407,12 @@ footer.site{padding-bottom:env(safe-area-inset-bottom,0px)}
         </section>
 
         <section class="policy" id="en-children">
-          <h3><span class="num">06</span>Children</h3>
+          <h2><span class="num">06</span>Children</h2>
           <p>As the app does not collect any personal data, no personal data of children or young people is processed through the app either.</p>
         </section>
 
         <section class="policy" id="en-rights">
-          <h3><span class="num">07</span>Your rights as a data subject</h3>
+          <h2><span class="num">07</span>Your rights as a data subject</h2>
           <p>Where we process personal data about you (for example, if you contact us by email), you have the following rights under the GDPR:</p>
           <ul>
             <li><strong>access</strong> to the data stored about you (Art.&nbsp;15 GDPR),</li>
@@ -419,7 +429,7 @@ footer.site{padding-bottom:env(safe-area-inset-bottom,0px)}
         </section>
 
         <section class="policy" id="en-changes">
-          <h3><span class="num">08</span>Changes to this privacy policy</h3>
+          <h2><span class="num">08</span>Changes to this privacy policy</h2>
           <p>We will update this privacy policy if the app, its features or the legal requirements change. The version published on this page applies.</p>
           <p class="muted">Last updated: December 2026</p>
           <p class="muted">In case of any discrepancy between the German and English versions, the German version shall prevail.</p>
@@ -431,7 +441,7 @@ footer.site{padding-bottom:env(safe-area-inset-bottom,0px)}
 
   <footer class="site">
     <div class="wrap footer-inner">
-      <p>© 2026 JMB Studios IT · LaunchpadHorizon</p>
+      <p>© 2026 JMB Studios IT · LaunchpadHorizon</p><nav class="legal-links" aria-label="Rechtliche Informationen / Legal information"><a data-lang="de" lang="de" href="privacy.html?lang=de">Datenschutz</a><a data-lang="en" lang="en" href="privacy.html?lang=en" hidden>Privacy</a><a data-lang="de" lang="de" href="impressum.html?lang=de">Impressum</a><a data-lang="en" lang="en" href="impressum.html?lang=en" hidden>Legal Notice</a></nav>
       <p data-lang="de" lang="de">Stand: Dezember 2026</p>
       <p data-lang="en" lang="en" hidden>Last updated: December 2026</p>
     </div>
