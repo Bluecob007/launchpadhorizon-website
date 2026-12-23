@@ -122,7 +122,7 @@
 .flight-svg{z-index:1}
 .mission-route .cards{position:relative;z-index:2}
 .flight-rocket.is-landed .flight-flame{opacity:0}
-.flight-flame{transition:opacity .2s ease}
+.flight-flame{transition:opacity .2s ease}.flight-flame{transform-box:fill-box;transform-origin:50% 0;animation:flame-flicker .14s ease-in-out infinite alternate}@keyframes flame-flicker{0%{transform:scale(.9,.82)}100%{transform:scale(1.06,1.12)}}.flight-smoke circle{fill:#cfe8ff}.mars-touchdown.is-puff{animation:touchdown-puff 1.1s ease-out}@keyframes touchdown-puff{0%{transform:scale(.6);opacity:.3}25%{transform:scale(1.9,2.6);opacity:1;filter:blur(5px)}100%{transform:scale(1);opacity:1}}@media(prefers-reduced-motion:reduce){.flight-flame{animation:none}.mars-touchdown.is-puff{animation:none}}
 .mars-world{z-index:2}
 .mars-touchdown{z-index:3}
 
@@ -214,7 +214,7 @@ footer{padding-bottom:env(safe-area-inset-bottom,0px)}
       <section class="feature-band" id="funktionen">
         <div class="wrap features">
           <div class="panel mission-panel"><div class="section-head"><h2>Deine Mission beginnt am Boden</h2><p>Vom ersten Bauteil bis zum Flug durchs Sonnensystem: Du hast die Kontrolle über jeden Schritt.</p></div>
-          <div class="mission-route"><svg class="flight-svg" aria-hidden="true" focusable="false"><path class="flight-trail"></path><path class="flight-progress"></path><g class="flight-rocket"><path d="M0-26c6 7 9 17 8 29l4 7-8-2-4 8-4-8-8 2 4-7c-1-12 2-22 8-29Z" fill="#e9f5ff" stroke="#8fe4ff" stroke-width="1.4"/><circle cy="-9" r="3.1" fill="#3195cf"/><path class="flight-flame" d="M-3 10h6l-3 10z" fill="#ffb66c"/><path class="flight-flame" d="M-1 16h2l-1 7z" fill="#fff0b0"/></g></svg><div class="cards">
+          <div class="mission-route"><svg class="flight-svg" aria-hidden="true" focusable="false"><path class="flight-trail"></path><path class="flight-progress"></path><g class="flight-smoke"></g><g class="flight-rocket"><g class="flight-thrust"><g class="flight-flame"><ellipse cy="17" rx="6" ry="9" fill="#ff9a4d" opacity=".35"/><path d="M-4 9h8l-4 14z" fill="#ffb66c"/><path d="M-1.6 12h3.2l-1.6 8z" fill="#fff0b0"/></g></g><path d="M0-26c6 7 9 17 8 29l4 7-8-2-4 8-4-8-8 2 4-7c-1-12 2-22 8-29Z" fill="#e9f5ff" stroke="#8fe4ff" stroke-width="1.4"/><circle cy="-9" r="3.1" fill="#3195cf"/></g></svg><div class="cards">
             <article class="card mission-card"><span class="card-icon-shell"><svg class="card-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3v18M6 7h12M7 7v5l5 3 5-3V7M9 21l3-6 3 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><h3>Raketen konstruieren</h3><p>Setze Tanks, Triebwerke und weitere Teile zu deinem eigenen Fluggerät zusammen.</p><div class="planet-scene earth-scene" role="img" aria-label="Rakete startet von der Erde"><img class="planet" src="assets/earth-coastline.svg" alt="Erde mit echten Küstenlinien aus Natural-Earth-Kartendaten"></div></article>
             <article class="card mission-card"><span class="card-icon-shell"><svg class="card-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="1.5"/><ellipse cx="12" cy="12" rx="11" ry="4.3" transform="rotate(-28 12 12)" stroke="currentColor" stroke-width="1.5"/><circle cx="17.5" cy="7.2" r="1.6" fill="currentColor"/></svg></span><h3>Flüge planen</h3><p>Nutze Bahnvorschau und Manöverknoten, um Ziele im Sonnensystem anzusteuern.</p></article>
             <article class="card mission-card"><span class="card-icon-shell"><svg class="card-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M8 5 4 8l4 3M16 5l4 3-4 3M14 4l-4 16" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><h3>Steuerung programmieren</h3><p>Automatisiere Missionen mit visuellen Blöcken oder schreibe Python-Befehle.</p></article>
@@ -244,7 +244,7 @@ footer{padding-bottom:env(safe-area-inset-bottom,0px)}
       <section class="feature-band" id="features">
         <div class="wrap features">
           <div class="panel mission-panel"><div class="section-head"><h2>Your mission starts on the ground</h2><p>From the first part to a flight across the solar system, you control every step.</p></div>
-          <div class="mission-route"><svg class="flight-svg" aria-hidden="true" focusable="false"><path class="flight-trail"></path><path class="flight-progress"></path><g class="flight-rocket"><path d="M0-26c6 7 9 17 8 29l4 7-8-2-4 8-4-8-8 2 4-7c-1-12 2-22 8-29Z" fill="#e9f5ff" stroke="#8fe4ff" stroke-width="1.4"/><circle cy="-9" r="3.1" fill="#3195cf"/><path class="flight-flame" d="M-3 10h6l-3 10z" fill="#ffb66c"/><path class="flight-flame" d="M-1 16h2l-1 7z" fill="#fff0b0"/></g></svg><div class="cards">
+          <div class="mission-route"><svg class="flight-svg" aria-hidden="true" focusable="false"><path class="flight-trail"></path><path class="flight-progress"></path><g class="flight-smoke"></g><g class="flight-rocket"><g class="flight-thrust"><g class="flight-flame"><ellipse cy="17" rx="6" ry="9" fill="#ff9a4d" opacity=".35"/><path d="M-4 9h8l-4 14z" fill="#ffb66c"/><path d="M-1.6 12h3.2l-1.6 8z" fill="#fff0b0"/></g></g><path d="M0-26c6 7 9 17 8 29l4 7-8-2-4 8-4-8-8 2 4-7c-1-12 2-22 8-29Z" fill="#e9f5ff" stroke="#8fe4ff" stroke-width="1.4"/><circle cy="-9" r="3.1" fill="#3195cf"/></g></svg><div class="cards">
             <article class="card mission-card"><span class="card-icon-shell"><svg class="card-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3v18M6 7h12M7 7v5l5 3 5-3V7M9 21l3-6 3 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><h3>Build rockets</h3><p>Combine tanks, engines and other parts to create your own spacecraft.</p><div class="planet-scene earth-scene" role="img" aria-label="Rocket lifting off from Earth"><img class="planet" src="assets/earth-coastline.svg" alt="Earth with real Natural Earth coastlines"></div></article>
             <article class="card mission-card"><span class="card-icon-shell"><svg class="card-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="1.5"/><ellipse cx="12" cy="12" rx="11" ry="4.3" transform="rotate(-28 12 12)" stroke="currentColor" stroke-width="1.5"/><circle cx="17.5" cy="7.2" r="1.6" fill="currentColor"/></svg></span><h3>Plan flights</h3><p>Use trajectory previews and maneuver nodes to set a course for the solar system.</p></article>
             <article class="card mission-card"><span class="card-icon-shell"><svg class="card-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M8 5 4 8l4 3M16 5l4 3-4 3M14 4l-4 16" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><h3>Program controls</h3><p>Automate missions with visual blocks or write Python commands.</p></article>
@@ -290,12 +290,12 @@ footer{padding-bottom:env(safe-area-inset-bottom,0px)}
       function updateRoutes(){
         routes.forEach(function(route){
           if(!route.getClientRects().length)return;
-          var box=route.getBoundingClientRect(),svg=route.querySelector(".flight-svg"),trail=route.querySelector(".flight-trail"),progressPath=route.querySelector(".flight-progress"),rocket=route.querySelector(".flight-rocket"),cards=route.querySelectorAll(".mission-card"),earth=route.querySelector(".earth-scene"),planet=earth.querySelector(".planet"),mars=route.querySelector(".mars-scene");
+          var box=route.getBoundingClientRect(),svg=route.querySelector(".flight-svg"),trail=route.querySelector(".flight-trail"),cards=route.querySelectorAll(".mission-card"),earth=route.querySelector(".earth-scene"),planet=earth.querySelector(".planet"),mars=route.querySelector(".mars-scene");
           var width=route.clientWidth,height=route.clientHeight;svg.setAttribute("viewBox","0 0 "+width+" "+height);
           var er=planet.getBoundingClientRect(),sx=er.left-box.left+er.width/2,sy=er.top-box.top-23;
           var small=window.innerWidth<=520,offset=small?-32:-48,nx=cards[0].getBoundingClientRect().left-box.left+offset;
           var pts=Array.prototype.map.call(cards,function(card,i){return {x:nx+(i%2?34:0),y:card.getBoundingClientRect().top-box.top+(small?32:37)};});
-          var mr=mars.getBoundingClientRect(),world=route.querySelector(".mars-world").getBoundingClientRect(),ex=world.left-box.left+world.width*.56,ey=world.top-box.top+35-16;
+          var world=route.querySelector(".mars-world").getBoundingClientRect(),ex=world.left-box.left+world.width*.56,ey=world.top-box.top+35-16;
           var points=[{x:sx,y:sy},{x:sx,y:sy-(small?110:40)}].concat(pts,[{x:ex,y:ey-78},{x:ex,y:ey}]);
           var d="M"+points[0].x+" "+points[0].y;
           for(var i=0;i<points.length-1;i++){
@@ -303,17 +303,67 @@ footer{padding-bottom:env(safe-area-inset-bottom,0px)}
             var c1={x:a.x+(b.x-before.x)/6,y:a.y+(b.y-before.y)/6},c2={x:b.x-(after.x-a.x)/6,y:b.y-(after.y-a.y)/6};
             d+=" C"+c1.x+" "+c1.y+" "+c2.x+" "+c2.y+" "+b.x+" "+b.y;
           }
-          trail.setAttribute("d",d);progressPath.setAttribute("d",d);
-          var total=trail.getTotalLength(),amount=Math.max(0,Math.min(1,(window.innerHeight*.68-box.top)/Math.max(height,1)));
-          progressPath.style.strokeDasharray=total;progressPath.style.strokeDashoffset=total*(1-amount);
-          var point=trail.getPointAtLength(total*amount),ahead=trail.getPointAtLength(Math.min(total,total*amount+2)),angle=Math.atan2(ahead.y-point.y,ahead.x-point.x)*180/Math.PI+90;
-          var landingBlend=Math.max(0,Math.min(1,(amount-.84)/.16));
-          landingBlend=landingBlend*landingBlend*(3-2*landingBlend);
-          var wrappedAngle=((angle+180)%360+360)%360-180;
-          angle=wrappedAngle*(1-landingBlend);
-          rocket.classList.toggle("is-landed",amount>=.999);
-          rocket.setAttribute("transform","translate("+point.x+" "+point.y+") rotate("+angle+")");
+          trail.setAttribute("d",d);route.querySelector(".flight-progress").setAttribute("d",d);
+          var st=route._flight||(route._flight={shown:null,angle:null,speed:0,smoke:[],lastPuff:0,landed:false});
+          st.total=trail.getTotalLength();
+          st.target=Math.max(0,Math.min(1,(window.innerHeight*.68-box.top)/Math.max(height,1)));
+          if(st.shown===null||calmStars.matches)st.shown=st.target;
           Array.prototype.forEach.call(cards,function(card){if(card.getBoundingClientRect().top<window.innerHeight*.68)card.classList.add("is-reached");});
+        });
+        startFlight();
+      }
+      /* Darstellung: Die Rakete gleitet der Scrollposition weich hinterher; Flamme, Rauch und Landestaub hängen an der Geschwindigkeit. */
+      var flightRunning=false,flightLast=0;
+      function startFlight(){if(flightRunning)return;flightRunning=true;flightLast=0;requestAnimationFrame(stepFlight);}
+      function stepFlight(now){
+        var dt=flightLast?Math.min(64,now-flightLast):16,busy=false;flightLast=now;
+        routes.forEach(function(route){
+          var st=route._flight;if(!st||!route.getClientRects().length)return;
+          var calm=calmStars.matches,prev=st.shown;
+          st.shown=calm?st.target:st.shown+(st.target-st.shown)*(1-Math.exp(-dt/170));
+          if(Math.abs(st.target-st.shown)<.0004)st.shown=st.target;
+          var moved=(st.shown-prev)*st.total,speed=Math.abs(moved)/Math.max(dt,1);
+          st.speed+=(speed-st.speed)*Math.min(1,dt/90);
+          if(st.shown!==st.target||st.speed>.004)busy=true;
+          drawFlight(route,st,now,calm,dt);
+          if(st.smoke.length)busy=true;
+        });
+        if(busy)requestAnimationFrame(stepFlight);else flightRunning=false;
+      }
+      function drawFlight(route,st,now,calm,dt){
+        var trail=route.querySelector(".flight-trail"),progress=route.querySelector(".flight-progress"),rocket=route.querySelector(".flight-rocket"),thrust=route.querySelector(".flight-thrust"),total=st.total,at=total*st.shown;
+        progress.style.strokeDasharray=total;progress.style.strokeDashoffset=total*(1-st.shown);
+        var point=trail.getPointAtLength(at),back=trail.getPointAtLength(Math.max(0,at-7)),ahead=trail.getPointAtLength(Math.min(total,at+7));
+        if(ahead.x===back.x&&ahead.y===back.y)ahead={x:point.x,y:point.y-1};
+        var angle=Math.atan2(ahead.y-back.y,ahead.x-back.x)*180/Math.PI+90;
+        var blend=Math.max(0,Math.min(1,(st.shown-.84)/.16));blend=blend*blend*(3-2*blend);
+        angle=(((angle+180)%360+360)%360-180)*(1-blend);
+        if(st.angle===null||calm)st.angle=angle;else{var diff=((angle-st.angle+540)%360)-180;st.angle+=diff*(1-Math.exp(-dt/70));}
+        var landed=st.shown>=.999;
+        rocket.classList.toggle("is-landed",landed);
+        rocket.setAttribute("transform","translate("+point.x.toFixed(2)+" "+point.y.toFixed(2)+") rotate("+st.angle.toFixed(2)+")");
+        /* Schub: Flamme länger bei Tempo, kräftiger Bremsschub kurz vor der Landung */
+        var power=calm?1:Math.min(1.75,.55+st.speed*1.4+blend*.6*(landed?0:1));
+        thrust.setAttribute("transform","translate(0 9) scale("+(.85+power*.15).toFixed(3)+" "+power.toFixed(3)+") translate(0 -9)");
+        /* Landestaub einmal beim Aufsetzen */
+        var pad=route.querySelector(".mars-touchdown");
+        if(landed&&!st.landed&&pad&&!calm){pad.classList.remove("is-puff");void pad.offsetWidth;pad.classList.add("is-puff");}
+        st.landed=landed;
+        if(calm)return;
+        /* Rauchwölkchen am Heck, solange die Rakete fliegt */
+        var group=route.querySelector(".flight-smoke"),rad=st.angle*Math.PI/180;
+        if(!landed&&st.speed>.05&&now-st.lastPuff>45&&st.smoke.length<28){
+          st.lastPuff=now;
+          var c=document.createElementNS("http://www.w3.org/2000/svg","circle");
+          var tx=point.x-Math.sin(rad)*21,ty=point.y+Math.cos(rad)*21;
+          c.setAttribute("cx",(tx+(Math.random()-.5)*3).toFixed(1));c.setAttribute("cy",(ty+(Math.random()-.5)*3).toFixed(1));
+          group.appendChild(c);st.smoke.push({el:c,born:now,life:650+Math.random()*350,grow:3+Math.random()*3});
+        }
+        st.smoke=st.smoke.filter(function(p){
+          var t=(now-p.born)/p.life;
+          if(t>=1){p.el.remove();return false;}
+          p.el.setAttribute("r",(1.4+p.grow*t).toFixed(2));p.el.setAttribute("opacity",(.42*(1-t)*(1-t)).toFixed(3));
+          return true;
         });
       }
       var routeQueued=false;function queueRoutes(){if(routeQueued)return;routeQueued=true;requestAnimationFrame(function(){routeQueued=false;updateRoutes();updateStars();});}var starLayers=document.querySelectorAll(".stars"),calmStars=window.matchMedia("(prefers-reduced-motion: reduce)");function updateStars(){var y=calmStars.matches?0:(window.scrollY||0);starLayers.forEach(function(l){var o=y*l.dataset.speed;o=l.dataset.tile?o%l.dataset.tile:Math.min(o,l.dataset.max);l.style.transform="translate3d(0,"+(-o).toFixed(1)+"px,0)";});}updateStars();var nearLayer=document.querySelector(".stars-near");if(nearLayer){for(var t=0;t<16;t++){var tx=(Math.random()*100).toFixed(2)+"%",ty=Math.random()*1024,td=(-Math.random()*4.8).toFixed(2)+"s",tu=(3.6+Math.random()*3).toFixed(2)+"s";for(var k=0;k<4;k++){var tw=document.createElement("i");tw.className="twinkle";tw.style.left=tx;tw.style.top=(ty+k*1024).toFixed(1)+"px";tw.style.animationDelay=td;tw.style.animationDuration=tu;nearLayer.appendChild(tw);}}}var shootingStar=document.querySelector(".shooting-star");if(shootingStar)shootingStar.addEventListener("animationiteration",function(){shootingStar.style.top=(4+Math.random()*38).toFixed(1)+"%";shootingStar.style.left=(40+Math.random()*55).toFixed(1)+"%";});var lightbox=document.querySelector(".lightbox");if(lightbox&&lightbox.showModal){var lbImg=lightbox.querySelector("img"),lbCap=lightbox.querySelector(".lightbox-caption"),lbFrom=null;document.querySelectorAll(".shot img").forEach(function(img){var en=img.closest("article[lang=en]");img.setAttribute("tabindex","0");img.setAttribute("role","button");img.setAttribute("aria-haspopup","dialog");img.setAttribute("aria-label",(en?"Enlarge image: ":"Bild vergrößern: ")+img.alt);function open(){lbFrom=img;lbImg.src=img.currentSrc||img.src;lbImg.alt=img.alt;var c=img.parentNode.querySelector("figcaption");lbCap.textContent=c?c.textContent:"";lightbox.showModal();}img.addEventListener("click",open);img.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();open();}});});lightbox.querySelector(".lightbox-close").addEventListener("click",function(){lightbox.close();});lightbox.addEventListener("click",function(e){if(e.target===lightbox)lightbox.close();});lightbox.addEventListener("close",function(){if(lbFrom)lbFrom.focus();});}window.addEventListener("scroll",queueRoutes,{passive:true});window.addEventListener("resize",queueRoutes);buttons.forEach(function(b){b.addEventListener("click",function(){requestAnimationFrame(updateRoutes);});});updateRoutes();
